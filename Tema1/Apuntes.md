@@ -1,5 +1,5 @@
 ---
-unit_title: "Unidad 1. Programación de Servicios y Procesos."
+unit_title: "Unidad 1. Programación multiproceso."
 ---
 [Volver a Inicio](../README.md)
 
@@ -19,6 +19,17 @@ unit_title: "Unidad 1. Programación de Servicios y Procesos."
 12. [PROGRAMACIÓN MULTIPROCESO](#12-programación-multiproceso)
 13. [MAPA CONCEPTUAL](#13-mapa-conceptual)
 14. [IDEAS CLAVE](#14-ideas-clave)
+
+### Recorrido de la unidad
+
+Los apartados 1 a 7 presentan los conceptos generales sobre procesos y sistemas operativos. A partir del apartado 8, cada bloque de teoría se practica con una hoja de ejercicios. Al final de cada uno de esos apartados, el bloque **Material de clase** indica qué ejercicios le corresponden.
+
+| Paso | Teoría | Ejemplos de estos apuntes | Ejercicios |
+|---|---|---|---|
+| 1 | [Gestión de procesos](#8-gestión-de-procesos) y [procesos en Java](#9-procesos-en-java) | Ejemplos 1, 2 y 3 | Hoja 1.1 |
+| 2 | [Entrada, salida y streams](#10-entrada-salida-y-streams) | Ejemplos 4, 5 y 6 | Hoja 1.2 |
+| 3 | [Entorno del proceso hijo](#94-configurar-el-entorno-del-proceso-hijo) y [tuberías](#113-tuberías-entre-programas) | Ejemplo 8 | Hoja 1.3 |
+| 4 | [Código de retorno](#93-esperar-al-proceso-hijo) y [redirecciones](#101-redirecciones) | Ejemplos 5 y 7 | Hoja 1.4 |
 
 ## 1. CONCEPTOS BÁSICOS
 
@@ -356,7 +367,18 @@ En Java, si se ha creado un proceso mediante `ProcessBuilder` o `Runtime.exec()`
 process.destroy();
 ```
 
-Este método solicita la terminación del subproceso representado por el objeto `Process`. Después, se pueden utilizar métodos como `isAlive()`  o `waitFor()` para comprobar si realmente ha terminado.
+Este método solicita la terminación del subproceso representado por el objeto `Process`. Después, se pueden utilizar métodos como `isAlive()` o `waitFor()` para comprobar si realmente ha terminado.
+
+`destroy()` no espera a que el proceso termine. Si justo después se llama a `exitValue()`, es probable que el proceso todavía no haya finalizado y se produzca una `IllegalThreadStateException`. Si `destroy()` no consigue terminarlo, existe `destroyForcibly()`, que lo finaliza de forma inmediata.
+
+#### Material de clase
+
+**Ejercicios**
+
+- Hoja 1.1, ejercicio 10 (Destruir un proceso y obtener su valor de salida): qué ocurre al consultar el valor de salida justo después de `destroy()`.
+- Hoja 1.1, ejercicio 11 (Destruir un proceso al cabo de un tiempo): diferencia entre Paint y el Bloc de notas al destruir el proceso.
+- Hoja 1.1, ejercicio 12 (Esperar después de destruir): consultar el valor de salida cuando el proceso ya ha terminado.
+
 
 [Volver a Inicio](../README.md)
 
@@ -461,7 +483,29 @@ Por convenio:
 - `0`: el proceso terminó correctamente.
 - Distinto de `0`: normalmente indica un error o una finalización anormal.
 
-El código de retorno NO representa los mensajes que el proceso hijo escribe por pantalla. Esos mensajes se transmiten mediante los streams de salida o de error del proceso; el código de retorno es solo un número que indica cómo terminó
+El código de retorno NO representa los mensajes que el proceso hijo escribe por pantalla. Esos mensajes se transmiten mediante los streams de salida o de error del proceso; el código de retorno es solo un número que indica cómo terminó.
+
+### Devolver un código de retorno desde Java
+
+Cuando el proceso hijo es un programa Java, puede indicar su código de retorno con `System.exit()`:
+
+```java
+if (args.length == 0) {
+    System.exit(1);     // termina el programa con el código 1
+}
+// ...
+System.exit(0);         // termina correctamente
+```
+
+- `System.exit(n)` finaliza el programa en ese mismo momento y entrega el número `n` al proceso padre, que lo recibe como valor devuelto por `waitFor()`.
+- Si el programa termina sin llamar a `System.exit()`, el código de retorno es `0`.
+- El código de retorno sirve para indicar **cómo ha ido** la ejecución (correcta, error de argumentos, fichero no encontrado...), no para devolver datos. Los datos se envían por la salida estándar.
+
+El [Ejemplo 7](#ejemplo-7-comunicar-el-resultado-con-el-código-de-retorno) muestra un programa que utiliza distintos códigos según el resultado.
+
+### `exitValue()`
+
+`exitValue()` también devuelve el código de retorno, pero **no espera**: si el proceso todavía no ha terminado, lanza una `IllegalThreadStateException`. Por eso solo debe utilizarse cuando se sabe que el proceso ha finalizado, por ejemplo después de `waitFor()`.
 
 ## Ejemplo completo
 
@@ -501,6 +545,53 @@ public class EjemploProcesos {
 > - ¿Qué pasaría si se elimina la llamada a `waitFor()`?
 > - ¿Cómo modificarías el código para ejecutar la calculadora en lugar del bloc de notas?
 
+### 9.4. CONFIGURAR EL ENTORNO DEL PROCESO HIJO
+
+Antes de llamar a `start()`, se puede configurar el entorno en el que se ejecutará el proceso hijo:
+
+| Método | Qué configura | Ejemplo |
+|---|---|---|
+| `directory(File)` | El directorio de trabajo del hijo: la carpeta desde la que se ejecuta. | `pb.directory(new File("scripts"));` |
+| `environment()` | Las variables de entorno del hijo. Devuelve un `Map` que se puede modificar. | `pb.environment().put("mensaje", "Hola");` |
+
+```java
+ProcessBuilder pb = new ProcessBuilder("cmd", "/c", "saludo.bat");
+pb.directory(new File("scripts"));                  // el hijo se ejecuta en la carpeta scripts
+pb.environment().put("mensaje", "Bienvenido");      // el script puede leer %mensaje%
+Process proceso = pb.start();
+```
+
+Los cambios solo afectan al proceso hijo: el directorio de trabajo y las variables de entorno del programa Java no se modifican.
+
+> **Cuidado con las rutas relativas:** el directorio de trabajo afecta a lo que hace el hijo, pero las rutas que se escriben en Java, como `new File("salida.txt")`, las resuelve el padre. Por eso, un fichero de redirección con ruta relativa se crea en el directorio del padre aunque el hijo se ejecute en otra carpeta.
+
+### 9.5. LANZAR UN PROGRAMA JAVA COMO PROCESO HIJO
+
+El proceso hijo también puede ser un programa Java escrito por nosotros. Se lanza con el comando `java`, igual que desde la consola:
+
+```java
+ProcessBuilder pb = new ProcessBuilder("java", "-cp", "bin", "unidad1.hoja2.Aleatorio");
+```
+
+- `java` es el programa que ejecuta clases Java.
+- `-cp bin` indica la carpeta donde están las clases compiladas. En Eclipse es la carpeta `bin` del proyecto; en IntelliJ IDEA, `out/production/<nombre del proyecto>`.
+- `unidad1.hoja2.Aleatorio` es el nombre completo de la clase, incluido su paquete.
+
+La clase debe estar compilada antes de ejecutar el padre. Si el nombre del paquete o la carpeta no son correctos, Java no encuentra la clase y el hijo termina con un error que se escribe en su salida de error.
+
+Un programa Java que se ejecuta como hijo no sabe que es un hijo: escribe con `System.out.println()` y lee con `System.in` como cualquier otro programa. Es el padre quien conecta esos canales con los suyos (apartado 10).
+
+#### Material de clase
+
+**Ejercicios**
+
+- Hoja 1.1, ejercicios 1 a 4: lanzar el Bloc de notas con `ProcessBuilder`, con `command()`, con argumentos y con los argumentos recibidos por línea de comandos.
+- Hoja 1.1, ejercicios 5 y 6: diferencia entre que el padre continúe o espere con `waitFor()`.
+- Hoja 1.1, ejercicios 7, 8 y 9: valor de salida, errores al lanzar un proceso y `exitValue()`.
+- Hoja 1.3, ejercicio 1 (Ejecutar un script con variables de entorno): `directory()` y `environment()`.
+- Hoja 1.4, ejercicio 1 (Códigos de salida): un programa Java que informa de su resultado con `System.exit()`.
+
+
 ---
 
 ## 10. ENTRADA, SALIDA Y STREAMS
@@ -537,6 +628,54 @@ Cuando Java crea un proceso hijo, el proceso padre puede comunicarse con él med
 
 El nombre `getInputStream()` puede confundir: no se refiere a la entrada del proceso hijo, sino al flujo desde el cual el proceso padre lee la salida del hijo.
 
+### 10.1. REDIRECCIONES
+
+Si no se indica nada, los tres canales del hijo se conectan con el proceso padre mediante tuberías, y el padre los utiliza con los métodos de la tabla anterior. Antes de llamar a `start()`, se puede cambiar este comportamiento con los métodos de redirección de `ProcessBuilder`:
+
+| Método | Efecto |
+|---|---|
+| `redirectOutput(File)` | La salida estándar del hijo se escribe en el fichero. Si ya existe, se sobrescribe. |
+| `redirectError(File)` | La salida de error del hijo se escribe en el fichero. |
+| `redirectInput(File)` | El hijo lee su entrada estándar del fichero, en lugar de recibirla del padre. |
+| `redirectOutput(ProcessBuilder.Redirect.appendTo(File))` | La salida se añade al final del fichero, sin borrar su contenido. |
+| `redirectErrorStream(true)` | La salida de error se une a la salida estándar: el padre lee las dos por `getInputStream()`. |
+| `inheritIO()` | El hijo utiliza directamente la consola del padre: su salida aparece en pantalla sin que el padre tenga que leerla. |
+
+Cuando un canal se redirige a un fichero, deja de estar conectado con el padre. Por ejemplo, después de `redirectOutput(fichero)`, el padre ya no recibe nada por `getInputStream()`.
+
+### 10.2. ESCRIBIR EN LA ENTRADA DEL PROCESO HIJO
+
+Para enviar datos al hijo, el padre escribe en el stream que obtiene con `getOutputStream()`. Igual que en la lectura, se encadenan varias clases:
+
+```java
+BufferedWriter escritor = new BufferedWriter(
+        new OutputStreamWriter(proceso.getOutputStream()));
+
+escritor.write("Hola mundo");
+escritor.newLine();     // el hijo suele leer por líneas
+escritor.flush();       // envía los datos al hijo
+// ...
+escritor.close();       // indica al hijo que no hay más datos
+```
+
+- `OutputStreamWriter` convierte los caracteres en bytes; `BufferedWriter` permite escribir líneas completas.
+- `flush()` obliga a enviar lo que hay en el búfer. Sin `flush()`, los datos pueden quedarse en el búfer del padre: el hijo espera datos que no llegan y el padre espera una respuesta que el hijo no puede dar. Ninguno avanza y el programa se queda bloqueado sin mostrar ningún error.
+- `close()` indica el **fin de la entrada**: el `readLine()` del hijo devuelve `null` y su bucle de lectura termina. Si el padre llama a `waitFor()` sin haber cerrado el stream, puede esperar indefinidamente a un hijo que sigue esperando datos.
+
+El [Ejemplo 6](#ejemplo-6-enviar-datos-a-un-proceso-hijo) muestra un padre que envía frases a un hijo y lee sus respuestas.
+
+### 10.3. CODIFICACIÓN DE CARACTERES
+
+Los streams transmiten **bytes**. `InputStreamReader` y `OutputStreamWriter` los convierten en caracteres utilizando una **codificación**. Si el hijo escribe con una codificación y el padre lee con otra, las tildes y la letra ñ se muestran de forma incorrecta.
+
+| Situación | Codificación del hijo | Solución en el padre |
+|---|---|---|
+| Comandos de la consola de Windows en español (`cmd`, `dir`, `ipconfig`) | CP850 | `new InputStreamReader(proceso.getInputStream(), "CP850")` |
+| Programa Java lanzado como hijo | La del sistema operativo | `new InputStreamReader(proceso.getInputStream(), System.getProperty("native.encoding"))` |
+| Linux y macOS | UTF-8 | No es necesario indicarla. |
+
+Desde Java 18, si no se indica nada, Java utiliza UTF-8.
+
 #### 📝 Actividades
 
 > **Actividad 12. Identificación de canales**.  
@@ -554,6 +693,15 @@ El nombre `getInputStream()` puede confundir: no se refiere a la entrada del pro
 > programa 2> errores.txt
 > ```  
 > Describe brevemente qué ocurre con `stdout` y `stderr` en cada caso y explica por qué puede ser útil separar la salida normal de los errores.
+
+#### Material de clase
+
+**Ejercicios**
+
+- Hoja 1.2, ejercicio 1 (Redirigir la salida a ficheros): `redirectOutput()`, `redirectError()` y `Redirect.appendTo()`.
+- Hoja 1.2, ejercicios 2, 3 y 4: leer la salida y los errores del hijo, y procesarlos. Incluyen el problema de la codificación CP850.
+- Hoja 1.2, ejercicios 5 y 6: lanzar un programa Java propio y comunicarse con él en los dos sentidos, con `flush()` y `close()`.
+- Hoja 1.4, ejercicios 2 a 6: pasar datos al hijo por argumentos y por su entrada estándar, y redirigir su entrada, su salida y sus errores a ficheros.
 
 [Volver a Inicio](../README.md)
 
@@ -616,6 +764,32 @@ En este ejemplo:
 3. El proceso padre queda bloqueado hasta que el hijo termina.
 4. Cuando el hijo finaliza, `waitFor()` devuelve su código de retorno.
 5. Por convención, el código `0` indica que el proceso hijo terminó correctamente; un valor distinto de `0` suele indicar un error o una terminación anormal.
+
+### 11.3. TUBERÍAS ENTRE PROGRAMAS
+
+Una **tubería** (*pipe*) conecta la salida estándar de un programa con la entrada estándar de otro. En la consola de Windows (`cmd`), igual que en Linux, se indica con el carácter `|`:
+
+```text
+java -jar aleatorios.jar | java -jar ordenar.jar
+```
+
+En este ejemplo:
+
+1. La consola crea los dos procesos a la vez.
+2. Lo que `aleatorios.jar` escribe por su salida estándar no aparece en pantalla: entra en la tubería.
+3. `ordenar.jar` lee de la tubería como si leyera del teclado.
+4. Cuando el primer programa termina, la tubería se cierra y el segundo detecta el fin de la entrada.
+
+Ninguno de los dos programas sabe que está conectado con el otro: cada uno lee y escribe por sus canales estándar. Es el mismo mecanismo que utiliza Java cuando conecta un proceso hijo con el padre (apartado 10), pero aquí es la consola la que crea la tubería.
+
+Para ejecutar un programa con `java -jar`, se genera antes un archivo JAR ejecutable. En Eclipse: menú *File*, opción *Export*, tipo *Java* y *Runnable JAR file*.
+
+#### Material de clase
+
+**Ejercicios**
+
+- Hoja 1.3, ejercicio 2 (Tuberías entre programas): dos programas independientes conectados con `|`.
+- Hoja 1.3, ejercicio 3 (Encadenar dos procesos hijo): el padre hace de tubería entre dos hijos, leyendo la salida de uno y enviándola a la entrada del otro.
 
 ---
 
@@ -996,6 +1170,199 @@ public class RedirigirSalida {
 
 `redirectOutput()` redirige el `stdout` del proceso hijo al fichero `salida.txt`. De esta forma, la salida normal del comando no aparece en la consola, sino que se guarda en el fichero.
 
+<br>
+
+### Ejemplo 6: Enviar datos a un proceso hijo
+
+En este ejemplo hay dos programas. El hijo, `ContarPalabras`, lee frases por su entrada estándar y escribe cuántas palabras tiene cada una. El padre, `EnviarFrases`, le envía dos frases y muestra sus respuestas.
+
+#### Proceso hijo
+
+```java
+package ejemplos;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+public class ContarPalabras {
+    public static void main(String[] args) throws IOException {
+        BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));
+        String linea;
+        while ((linea = lector.readLine()) != null) {
+            int palabras = linea.isBlank() ? 0 : linea.trim().split("\\s+").length;
+            System.out.println(palabras + " palabras");
+        }
+    }
+}
+```
+
+El hijo lee hasta que `readLine()` devuelve `null`, es decir, hasta que el padre cierra su entrada.
+
+#### Proceso padre
+
+```java
+package ejemplos;
+
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+
+public class EnviarFrases {
+    public static void main(String[] args) {
+        String[] frases = {"Hola mundo", "Programación de servicios y procesos"};
+
+        try {
+            Process proceso = new ProcessBuilder(
+                    "java", "-cp", "bin", "ejemplos.ContarPalabras").start();
+
+            try (BufferedWriter escritor = new BufferedWriter(
+                         new OutputStreamWriter(proceso.getOutputStream()));
+                 BufferedReader lector = new BufferedReader(
+                         new InputStreamReader(proceso.getInputStream()))) {
+
+                for (String frase : frases) {
+                    escritor.write(frase);
+                    escritor.newLine();
+                    escritor.flush();
+                    System.out.println("\"" + frase + "\": " + lector.readLine());
+                }
+            }   // al salir del try se cierra el escritor: el hijo recibe el fin de entrada
+
+            int codigo = proceso.waitFor();
+            System.out.println("El proceso hijo terminó con el código: " + codigo);
+
+        } catch (IOException ex) {
+            System.err.println("Error de comunicación con el proceso: " + ex.getMessage());
+        } catch (InterruptedException ex) {
+            System.err.println("La espera fue interrumpida.");
+            Thread.currentThread().interrupt();
+        }
+    }
+}
+```
+
+Salida:
+
+```text
+"Hola mundo": 2 palabras
+"Programación de servicios y procesos": 5 palabras
+El proceso hijo terminó con el código: 0
+```
+
+Por cada frase, el padre la escribe, hace `flush()` para que llegue al hijo y lee la respuesta. El `try` con recursos cierra el escritor antes de llamar a `waitFor()`; así el hijo termina su bucle y el padre no se queda esperando.
+
+<br>
+
+### Ejemplo 7: Comunicar el resultado con el código de retorno
+
+El hijo, `ValidarEdad`, recibe una edad como argumento y no escribe nada: comunica el resultado únicamente con su código de retorno. El padre, `ComprobarEdad`, interpreta ese código.
+
+#### Proceso hijo
+
+```java
+package ejemplos;
+
+public class ValidarEdad {
+    public static void main(String[] args) {
+        if (args.length == 0) {
+            System.exit(1);                 // no se ha indicado la edad
+        }
+        try {
+            int edad = Integer.parseInt(args[0]);
+            if (edad < 18) {
+                System.exit(3);             // menor de edad
+            }
+        } catch (NumberFormatException ex) {
+            System.exit(2);                 // no es un número
+        }
+        System.exit(0);                     // mayor de edad
+    }
+}
+```
+
+#### Proceso padre
+
+```java
+package ejemplos;
+
+import java.io.IOException;
+
+public class ComprobarEdad {
+    public static void main(String[] args) {
+        String edad = "16";
+
+        try {
+            Process proceso = new ProcessBuilder(
+                    "java", "-cp", "bin", "ejemplos.ValidarEdad", edad).start();
+            int codigo = proceso.waitFor();
+
+            switch (codigo) {
+                case 0 -> System.out.println("Acceso permitido");
+                case 1 -> System.out.println("No se ha indicado la edad");
+                case 2 -> System.out.println("La edad no es un número");
+                case 3 -> System.out.println("Acceso denegado: menor de edad");
+                default -> System.out.println("Código desconocido: " + codigo);
+            }
+        } catch (IOException ex) {
+            System.err.println("Error al iniciar el proceso: " + ex.getMessage());
+        } catch (InterruptedException ex) {
+            System.err.println("La espera fue interrumpida.");
+            Thread.currentThread().interrupt();
+        }
+    }
+}
+```
+
+Salida:
+
+```text
+Acceso denegado: menor de edad
+```
+
+Con la edad `"30"` se muestra *Acceso permitido*; con `"abc"`, *La edad no es un número*.
+
+<br>
+
+### Ejemplo 8: Directorio de trabajo y variables de entorno
+
+```java
+import java.io.File;
+import java.io.IOException;
+
+public class EntornoHijo {
+    public static void main(String[] args) {
+        ProcessBuilder pb = new ProcessBuilder("cmd", "/c", "echo %SALUDO% & cd");
+
+        pb.directory(new File("C:\\Windows"));                  // directorio de trabajo del hijo
+        pb.environment().put("SALUDO", "Hola desde el padre");  // variable de entorno del hijo
+        pb.inheritIO();                                         // la salida del hijo va a la consola
+
+        try {
+            int codigo = pb.start().waitFor();
+            System.out.println("Código de retorno: " + codigo);
+        } catch (IOException ex) {
+            System.err.println("Error al iniciar el proceso: " + ex.getMessage());
+        } catch (InterruptedException ex) {
+            System.err.println("La espera fue interrumpida.");
+            Thread.currentThread().interrupt();
+        }
+    }
+}
+```
+
+Salida:
+
+```text
+Hola desde el padre
+C:\Windows
+Código de retorno: 0
+```
+
+El comando `echo %SALUDO%` muestra el valor de la variable de entorno que ha definido el padre, y `cd` muestra el directorio de trabajo del hijo. Ninguno de los dos cambios afecta al programa Java: su directorio de trabajo sigue siendo el del proyecto.
+
 ### Resumen
 
 - `ProcessBuilder` permite configurar y lanzar procesos hijos.
@@ -1006,6 +1373,9 @@ public class RedirigirSalida {
 - `destroyForcibly()` termina el proceso de forma forzada.
 - Los métodos `getInputStream()`, `getOutputStream()` y `getErrorStream()` permiten comunicarse con el proceso hijo mediante sus streams estándar.
 - `redirectOutput()`, `redirectError()` y `redirectInput()` permiten redirigir los streams del proceso hijo.
+- Para escribir en la entrada del hijo hay que hacer `flush()` después de cada envío y `close()` al terminar.
+- Un programa Java hijo comunica su resultado con `System.exit()`, y el padre lo recibe con `waitFor()`.
+- `directory()` y `environment()` configuran el directorio de trabajo y las variables de entorno del hijo.
 
 ---
 
@@ -1059,15 +1429,21 @@ PROGRAMACIÓN DE SERVICIOS Y PROCESOS
 │   │   ├── Padre
 │   │   └── Hijo
 │   ├── Árbol de procesos
-│   ├── exit
-│   ├── waitFor()
-│   └── destroy()
+│   ├── exit / System.exit()
+│   ├── waitFor() / exitValue()
+│   ├── destroy()
+│   └── Entorno del hijo
+│       ├── directory()
+│       └── environment()
 │
 ├── Comunicación
 │   ├── stdin
 │   ├── stdout
 │   ├── stderr
 │   ├── Streams
+│   │   ├── Redirecciones
+│   │   ├── flush() y close()
+│   │   └── Codificación de caracteres
 │   ├── Sockets
 │   ├── Pipes
 │   ├── Memoria compartida
@@ -1094,6 +1470,8 @@ PROGRAMACIÓN DE SERVICIOS Y PROCESOS
 - En Java, `ProcessBuilder` y `Runtime.exec()` permiten crear procesos externos.
 - `waitFor()` permite esperar a que un proceso hijo termine.
 - `stdin`, `stdout` y `stderr` representan los canales estándar de un proceso.
+- El padre lee al hijo con `getInputStream()` y le escribe con `getOutputStream()`; al escribir, son imprescindibles `flush()` y `close()`.
+- El código de retorno indica cómo terminó un proceso; los datos se envían por los streams.
 - La **comunicación** intercambia datos; la **sincronización** coordina cuándo se ejecutan las operaciones.
 - Una aplicación multiproceso debe minimizar la comunicación innecesaria entre procesos.
 

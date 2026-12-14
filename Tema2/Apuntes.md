@@ -19,6 +19,21 @@ unit_title: "Unidad 2. Programación multihilo."
 12. [MAPA CONCEPTUAL](#12-mapa-conceptual)
 13. [IDEAS CLAVE](#13-ideas-clave)
 
+### Recorrido de la unidad
+
+Cada bloque de teoría va acompañado de ejemplos para ejecutar en clase y de una hoja de ejercicios para practicar. Al final de cada apartado encontrarás un recuadro **📂 Material de clase** con lo que corresponde a ese punto.
+
+| Paso | Teoría | Ejemplos de clase | Ejercicios |
+|---|---|---|---|
+| 1 | [Concepto de hilo](#1-concepto-de-hilo) y [multitarea](#2-multitarea-con-hilos) | `1.Ejemplo1` | Hoja 3.1 (supermercado) |
+| 2 | [Creación de hilos](#5-creación-de-hilos-en-java) | `2.CreaDosHilos`, `3.CreaDosHilosRunnable` | Hoja 3 (ej. 1, 4, 5) y Hoja 3.2 |
+| 3 | [Gestión de hilos](#6-gestión-de-hilos) y [planificación](#7-planificación-de-hilos) | `4.UsoYield`, `5.UsoSleep`, `6.UsoJoin` | Hoja 3 (ej. 2, 3, 6, 7) |
+| 4 | [Problemas de la concurrencia](#8-problemas-de-la-concurrencia) y [sección crítica](#9-sincronización) | `7.EjemploSinSincronizar`, `7.1.SinSincronizar`, `7.3.SinSincronizarObj` | Hoja 4 (ej. 3) |
+| 5 | [Métodos y bloques sincronizados](#104-métodos-sincronizados) | `7.EjemploSincronizado`, `7.EjemploSincronizadoObjeto`, `7.2`, `7.4` | Hoja 4 (resto) |
+| 6 | [Monitores: `wait()` y `notify()`](#106-condiciones-wait-y-notify) | `8.ProductorConsumidor` | Hoja 5, Hoja 7, Hoja 8, Fumadores |
+| 7 | [Semáforos](#101-semáforos) | `9.SinSemaforos`, `10.UsoSemaforos`, `11.AccesoServidor`, `12.LectoresEscritores` | Hoja 6, Más ejercicios (robots) |
+| 8 | [Programación multihilo](#11-programación-multihilo) | — | Examen de los globos |
+
 ## 1. CONCEPTO DE HILO
 
 ### 1.1. HILO
@@ -66,6 +81,9 @@ System.out.println(Thread.currentThread().getName());   // main
 - **Procesador de textos:** un hilo recoge lo que escribes, otro **corrige la ortografía** y otro **guarda automáticamente**. Por eso aparece el subrayado rojo sin que tengas que dejar de escribir.
 - **Plataforma de vídeo o música:** un hilo descarga el contenido, otro lo reproduce y otro atiende los botones. Puedes pausar o subir el volumen mientras se sigue descargando.
 
+> **📂 Material de clase**
+> - **Ejemplo `1.Ejemplo1`:** obtiene el hilo principal con `Thread.currentThread()` y muestra su nombre, su identificador y su prioridad. Demuestra que todo programa, aunque no cree hilos, ya se ejecuta en uno.
+
 #### 📝 Actividades
 
 > **Actividad 1. Proceso o hilo**.  
@@ -96,6 +114,9 @@ La **multitarea** con hilos consiste en ejecutar varios hilos de forma simultán
 | **Paralelismo real** | En un procesador con varios núcleos, varios hilos se ejecutan realmente a la vez. | Un editor de vídeo exporta usando todos los núcleos. |
 
 > **Precisión:** crear un hilo **no es gratis**. Cada hilo necesita su propia pila y sus propios registros (apartado 3). Lo que ocurre es que necesita **mucha menos memoria** que un proceso, porque no duplica el código ni los datos.
+
+> **📂 Material de clase**
+> - **Hoja 3.1 (supermercado):** dos cajeras cobran a dos clientes, primero sin hilos y después con hilos. Al comparar el tiempo total se ve la ventaja de la multitarea: mientras una cajera espera, la otra avanza.
 
 #### 📝 Actividades
 
@@ -225,6 +246,8 @@ hilo.join();
 System.out.println(hilo.getState());   // TERMINATED
 ```
 
+> **Un hilo terminado no se puede reiniciar.** Si se vuelve a llamar a `start()` sobre un hilo que ya ha terminado (o que ya se había arrancado), Java lanza `IllegalThreadStateException`. Para repetir la tarea hay que crear un objeto `Thread` nuevo.
+
 #### 📝 Actividades
 
 > **Actividad 5. Los estados en un supermercado**.  
@@ -325,6 +348,13 @@ En los ejemplos anteriores, unas veces se imprime primero el mensaje del hilo pr
 
 > **Importante:** un programa con varios hilos puede dar resultados distintos en cada ejecución. Que funcione una vez no demuestra que sea correcto.
 
+> **📂 Material de clase**
+> - **Ejemplo `2.CreaDosHilos`:** dos hilos que heredan de `Thread` escriben sus iteraciones. El mensaje "adios" del `main` puede salir antes que los de los hilos.
+> - **Ejemplo `3.CreaDosHilosRunnable`:** el mismo programa implementando `Runnable`.
+> - **Hoja 3, ejercicio 1:** tres hilos suman en paralelo los números pares, los impares y los que terminan en 2 o en 3.
+> - **Hoja 3, ejercicio 5 (TIC-TAC):** dos hilos escriben TIC y TAC. Su pregunta final (¿salen ordenados?) es la idea de este apartado: el orden no está garantizado.
+> - **Hoja 3.2:** palíndromos y operaciones básicas con hilos, comparando con la versión sin hilos.
+
 #### 📝 Actividades
 
 > **Actividad 6. Varias ejecuciones**.  
@@ -354,9 +384,12 @@ Además de crear y arrancar hilos, es habitual necesitar **esperarlos**, **dormi
 | `start()` | Crea y arranca el hilo. | `ProcessBuilder.start()` |
 | `join()` | El hilo actual espera a que **otro hilo** termine. | `waitFor()` |
 | `Thread.sleep(ms)` | **Duerme el hilo actual** durante unos milisegundos. | — |
+| `Thread.yield()` | El hilo actual **cede voluntariamente la CPU** a otros hilos. | — |
 | `interrupt()` | **Avisa** a un hilo de que debería dejar lo que está haciendo. | Parecido a `destroy()` |
 | `isAlive()` | Indica si el hilo sigue en marcha. | `isAlive()` |
 | `getName()` / `setName()` | Consulta o cambia el nombre del hilo. | — |
+| `getId()` | Devuelve el identificador numérico del hilo. | PID del proceso |
+| `getPriority()` / `setPriority()` | Consulta o cambia la prioridad del hilo (apartado 7). | — |
 | `Thread.currentThread()` | Devuelve el hilo que está ejecutando esa línea. | — |
 
 ### 6.1. ESPERAR A OTRO HILO: `join()`
@@ -369,7 +402,13 @@ Además de crear y arrancar hilos, es habitual necesitar **esperarlos**, **dormi
 
 `Thread.sleep(ms)` pone el hilo actual en estado bloqueado durante el tiempo indicado. Mientras duerme, no consume CPU, así que otros hilos pueden aprovecharla.
 
-### 6.3. INTERRUMPIR UN HILO: `interrupt()`
+### 6.3. CEDER LA CPU: `yield()`
+
+`Thread.yield()` indica al planificador que el hilo actual está dispuesto a **dejar la CPU** para que se ejecute otro hilo. A diferencia de `sleep()`, el hilo **no se bloquea**: pasa directamente a *listo* y puede volver a ejecutarse enseguida.
+
+> **Es solo una sugerencia:** el planificador puede ignorarla. Por eso `yield()` no sirve para garantizar un orden entre hilos; para eso se usan los mecanismos de sincronización del apartado 10.
+
+### 6.4. INTERRUMPIR UN HILO: `interrupt()`
 
 Una **interrupción** es un aviso a un hilo para que deje de hacer lo que está haciendo.
 
@@ -396,6 +435,15 @@ public void run() {
 > **Diferencia con `destroy()`:** `destroy()` **termina** un proceso desde fuera. `interrupt()` solo **avisa**: es el propio hilo el que decide parar y cómo. Es como tocar en el hombro a alguien en lugar de sacarlo de la sala a empujones.
 
 > **Relación con la Unidad 1:** por eso `Thread.sleep()` y `waitFor()` obligaban a capturar o declarar `InterruptedException`: es la excepción que se lanza si otro hilo interrumpe la espera.
+
+> **📂 Material de clase**
+> - **Ejemplo `4.UsoYield`:** dos hilos que llaman a `yield()` en cada iteración. Las salidas tienden a alternarse, pero no siempre: el planificador puede ignorar la sugerencia.
+> - **Ejemplo `5.UsoSleep`:** dos hilos que duermen un segundo en cada iteración.
+> - **Ejemplo `6.UsoJoin`:** el `main` arranca cuatro hilos y espera con `join()` a que terminen antes de escribir "Fin - main".
+> - **Hoja 3, ejercicio 2:** un hilo por fichero para contar líneas; el `main` espera a todos con `join()`.
+> - **Hoja 3, ejercicio 3 (adivinar el número):** un hilo controla el tiempo con `sleep()` y consulta una variable booleana de otro hilo.
+> - **Hoja 3, ejercicio 6 (`pararHilo`):** detener un hilo desde fuera con una variable booleana. Es la forma "manual" de lo que hace `interrupt()`. La variable debe declararse `volatile` (apartado [8.2](#82-inconsistencia-de-memoria)).
+> - **Hoja 3, ejercicio 7:** cadena de cinco hilos en la que cada uno crea a su hijo y espera con `join()` a que termine.
 
 #### 📝 Actividades
 
@@ -424,6 +472,10 @@ En Java, cada hilo de la máquina virtual corresponde a un hilo del sistema oper
 Java permite indicar una **prioridad** entre 1 (`Thread.MIN_PRIORITY`) y 10 (`Thread.MAX_PRIORITY`) con `setPriority()`. La prioridad por defecto es 5. Sin embargo, solo es una **sugerencia**: el sistema operativo puede no tenerla en cuenta.
 
 > **Consecuencia:** el programador **no puede controlar** en qué orden se ejecutan los hilos ni en qué momento se interrumpe cada uno. Por eso, cuando varios hilos comparten datos, hay que **sincronizarlos** (apartados 9 y 10).
+
+> **📂 Material de clase**
+> - **Ejemplo `1.Ejemplo1`:** consulta y cambia la prioridad del hilo principal con `getPriority()` y `setPriority()`.
+> - **Hoja 3, ejercicio 4:** tres hilos con distinto nombre y prioridad que muestran su nombre, prioridad e identificador. Sirve para comprobar que una prioridad mayor **no garantiza** ejecutarse antes.
 
 ---
 
@@ -497,6 +549,10 @@ Se produce un **interbloqueo** (*deadlock*) cuando dos o más hilos esperan inde
 El **bloqueo activo** (*livelock*) es parecido al interbloqueo, pero los hilos **no están parados**: cambian de estado continuamente en respuesta al otro, sin llegar a avanzar.
 
 > **Ejemplo real:** dos personas se cruzan en un pasillo estrecho. Las dos se apartan hacia el mismo lado, luego las dos hacia el otro, y así una y otra vez. Se están moviendo, pero ninguna pasa.
+
+> **📂 Material de clase**
+> - **Ejemplo `7.EjemploSinSincronizar`:** cuatro hilos incrementan tres veces un contador compartido. Debería llegar a 12 de forma ordenada, pero los valores se repiten y se desordenan: es una **condición de carrera**.
+> - **Ejemplos `7.1.SinSincronizar` y `7.3.SinSincronizarObj`:** el mismo problema con un objeto compartido `algo` cuyo método `anadir()` incrementa una suma.
 
 #### 📝 Actividades
 
@@ -600,6 +656,9 @@ Cualquier mecanismo que proteja una sección crítica debe cumplir tres condicio
 
 Para implementar una sección crítica se necesita un **mecanismo de sincronización** que actúe **antes de entrar** y **después de salir**.
 
+> **📂 Material de clase**
+> - **Hoja 4, ejercicio 3 (máximo de un array):** diez hilos buscan el máximo, cada uno en su trozo del array. El enunciado indica que **no necesita sincronización**: cada hilo lee y escribe solo sus propios datos, así que se cumplen las condiciones de Bernstein. Es un buen contraejemplo para ver que no todo programa con hilos necesita sincronizar.
+
 #### 📝 Actividades
 
 > **Actividad 11. Condiciones de Bernstein**.  
@@ -677,6 +736,38 @@ plazas.release();   // salir
 
 > **No confundir:** el `wait(S)` de los semáforos es **pseudocódigo teórico**. No tiene nada que ver con el método `wait()` de Java del apartado 10.6.
 
+#### La clase `Semaphore` en detalle
+
+| Constructor o método | Qué hace |
+|---|---|
+| `new Semaphore(permisos)` | Crea el semáforo con un número inicial de permisos: cuántos hilos pueden acceder a la vez. |
+| `new Semaphore(permisos, true)` | Semáforo **justo**: los permisos se conceden en el mismo orden en que se pidieron. Evita la **inanición**. |
+| `acquire()` | Pide un permiso. Si no hay, el hilo se bloquea hasta que haya uno. |
+| `acquire(n)` | Pide `n` permisos a la vez. |
+| `release()` | Devuelve un permiso y despierta a un hilo que esté esperando. |
+| `release(n)` | Devuelve `n` permisos a la vez. |
+| `availablePermits()` | Indica cuántos permisos quedan libres. |
+
+> **Importante:** un semáforo se puede inicializar a **0**. En ese caso, el primer `acquire()` siempre bloquea, y el hilo no pasa hasta que **otro hilo** haga `release()`. Es la forma de obligar a que un hilo espere a otro.
+
+#### Usos de los semáforos
+
+| Uso | Valor inicial | Para qué sirve | Ejemplo real |
+|---|---|---|---|
+| **1. Ordenar la ejecución de hilos** | 0 | Un hilo no empieza hasta que otro le avisa con `release()`. | Los alumnos no pueden saludar hasta que llega el profesor. |
+| **2. Proteger una sección crítica** | 1 (mutex) | Solo un hilo a la vez dentro de la sección crítica. | La llave del baño. |
+| **3. Limitar el número de accesos** | N | Como máximo N hilos a la vez usando el recurso. | Un parking con N plazas. |
+
+> **📂 Material de clase**
+> - **Ejemplo `9.SinSemaforos`:** cuatro hilos P1, P2, P3 y P4 se ejecutan en cualquier orden. Plantea el problema: se necesita que P1 y P3 terminen antes de que empiecen P2 y P4.
+> - **Ejemplo `10.UsoSemaforos` (uso 1):** lo resuelve con dos semáforos inicializados a 0. P1 y P3 hacen `release(2)` al terminar, y P2 y P4 hacen `acquire()` sobre los dos antes de empezar. Las variantes `10.UsoSemaforos - modificación` resuelven el orden P1 → P4 → P2 → P3.
+> - **Ejemplo `12.LectoresEscritores` (uso 3):** semáforo con 5 permisos. Cada lector pide 1, así que pueden leer hasta 5 a la vez; cada escritor pide los 5 con `acquire(5)`, así que escribe solo. Si siguen llegando lectores, un escritor puede esperar indefinidamente: es un caso de **inanición**, que se evita con un semáforo justo (`new Semaphore(5, true)`).
+> - **Hoja 6, ejercicio 3 (garaje con 15 plazas):** uso 3. Es el mismo planteamiento que el [Ejemplo 7](#ejemplo-7-semáforo-el-parking) de estos apuntes.
+> - **Hoja 6, ejercicio 5 (fichero con lectores y escritores):** uso 3, igual que `12.LectoresEscritores`.
+> - **Hoja 6, ejercicio 6 (bienvenida al profesor):** uso 1. Los alumnos hacen `acquire()` sobre un semáforo a 0 y el profesor, al llegar, hace `release()` para todos.
+> - **Hoja 6, tarea de los 7 hilos (P1 → P2, P3, P4 → P5 → P6, P7):** uso 1 con varios semáforos encadenados.
+> - **Más ejercicios (robots de la cadena de montaje):** combina los usos 1, 2 y 3: un semáforo para las posiciones libres, uno por tipo de producto y un mutex para el contador de empaquetados.
+
 ### 10.2. MUTEX
 
 Un **mutex** (*MUTual EXclusion*, exclusión mutua) es un **semáforo binario**: un semáforo inicializado a 1 que indica si un **único recurso** está libre u ocupado.
@@ -692,6 +783,11 @@ signal(S);
 ```
 
 > **Ejemplo real:** la **llave del baño** de una cafetería. Solo hay una: quien la tiene entra y, al salir, la devuelve para que pueda entrar el siguiente.
+
+> **📂 Material de clase**
+> - **Ejemplo `11.AccesoServidor` (uso 2):** cuatro terminales acceden a un servidor web e incrementan un contador de accesos. Un semáforo con 1 permiso protege la sección crítica: es la versión con semáforos de lo que en el apartado 10.4 se hace con `synchronized`.
+> - **Hoja 6, ejercicios 1 y 2:** los ejercicios 1 y 2 de la Hoja 4, resueltos con un mutex en lugar de `synchronized`.
+> - **Hoja 6, ejercicio 4 (túnel de un solo carril):** solo un coche dentro del túnel a la vez.
 
 ### 10.3. MONITORES
 
@@ -747,6 +843,24 @@ Es una **sincronización de grano fino**: si un método tiene 50 líneas y solo 
 
 > Si ya estás dentro del probador con la llave, no tienes que salir y hacer cola para volver a entrar.
 
+#### ¿Método sincronizado o bloque sincronizado?
+
+| Situación | Qué usar |
+|---|---|
+| Hay que proteger **un método** del recurso compartido que usan varios hilos. | Método sincronizado. |
+| Hay que proteger **varias operaciones** sobre un mismo objeto, o solo una parte del código. | Bloque sincronizado sobre ese objeto. |
+| No se puede modificar la clase del recurso compartido. | Bloque sincronizado en el código del hilo: `synchronized (recurso) { ... }`. |
+
+> **📂 Material de clase**
+> - **Ejemplo `7.EjemploSincronizado`:** el contador del apartado 8 con el método `incContador()` declarado `synchronized`. Ahora el contador avanza de 1 a 12 sin repetir valores.
+> - **Ejemplo `7.EjemploSincronizadoObjeto`:** el mismo contador, pero sin tocar la clase `Contador`: es el hilo el que hace `synchronized (cont) { cont.incContador(1); }`.
+> - **Ejemplos `7.2.ConSincronizar` (método) y `7.4.ConSincronizarObj` (bloque):** las versiones corregidas de `7.1` y `7.3`.
+> - **Hoja 4, ejercicios 1, 4 y 6:** contadores compartidos (n hilos, accesos a un servidor web, incrementar y decrementar). Son variantes del [Ejemplo 6](#ejemplo-6-condición-de-carrera-con-un-contador-y-sus-soluciones).
+> - **Hoja 4, ejercicios 5 y 7 (cuenta bancaria):** ingresos y retiradas sobre una cuenta compartida. El ejercicio 7 es el mismo problema que el [Ejemplo 5](#ejemplo-5-condición-de-carrera-la-última-entrada): comprobar el saldo y retirar deben estar en la misma sección crítica.
+> - **Hoja 4, ejercicio 2 (Quijote y Hamlet):** dos hilos escriben palabra a palabra en el mismo fichero. Sin sincronizar, las frases se mezclan.
+
+> **Ojo con `sleep()` dentro de `synchronized`:** mientras un hilo duerme dentro de un método o bloque sincronizado, **no suelta el monitor**, y los demás hilos tienen que esperar. En el ejemplo `7.EjemploSincronizado` se hace a propósito para que se note el efecto, pero en un programa real conviene dormir **fuera** de la sección crítica. Es una de las reglas del problema de los fumadores.
+
 ### 10.6. CONDICIONES: `wait()` Y `notify()`
 
 A veces, un hilo que está dentro de una sección crítica **no puede continuar** hasta que se cumpla una condición, y esa condición **solo puede cambiarla otro hilo** desde su propia sección crítica.
@@ -780,6 +894,24 @@ Tres reglas importantes:
 3. `wait()` puede lanzar `InterruptedException`, así que hay que capturarla o declararla.
 
 > **Ejemplo real: una panadería.** Un cliente llega y el mostrador está vacío. En vez de quedarse plantado en la puerta impidiendo pasar al panadero, se aparta y espera (`wait()`). El panadero saca pan, lo coloca y avisa (`notifyAll()`). El cliente vuelve a mirar si hay pan (por si otro cliente se lo ha llevado) y compra. Es el problema clásico **productor-consumidor**, que puedes ver en el [Ejemplo 9](#ejemplo-9-productor-consumidor-la-panadería).
+
+#### Diferencia entre `sleep()` y `wait()`
+
+| | `sleep()` | `wait()` |
+|---|---|---|
+| **Quién lo llama** | Cualquier hilo, en cualquier sitio. | Solo dentro de código `synchronized`. |
+| **¿Suelta el monitor?** | **No.** Los demás hilos siguen esperando. | **Sí.** Otros hilos pueden entrar mientras espera. |
+| **¿Cuándo despierta?** | Al pasar el tiempo indicado. | Cuando otro hilo hace `notify()` o `notifyAll()` (o al pasar el tiempo, si se indicó). |
+| **Para qué sirve** | Pausar o simular que una tarea tarda. | Esperar a que se cumpla una condición. |
+
+> **📂 Material de clase**
+> - **Ejemplo `8.ProductorConsumidor`:** dos productores y dos consumidores comparten un `Recipiente` que solo guarda un valor. `llenar()` espera con `wait()` mientras está lleno y `vaciar()` espera mientras está vacío. Los dos avisan con `notifyAll()`.
+> - **Hoja 5, ejercicio 1 (buzón de correo):** es el mismo esquema que `8.ProductorConsumidor`, con mensajes de texto. La clase `BuzonCorreo` es el monitor.
+> - **Hoja 5, ejercicio 2 (jardín con dos puertas):** un contador de personas que entran y salen.
+> - **Hoja 5, ejercicio 3 (array con lector y escritor):** un monitor que alterna escrituras y lecturas del array de forma indefinida.
+> - **Hoja 7 (búfer de 6 caracteres):** productor-consumidor con un búfer de varias posiciones, como el mostrador de la panadería.
+> - **Hoja 8 (repaso):** productor-consumidor en el que el recurso compartido es un fichero.
+> - **Problema de los fumadores:** un tabaquero (productor) y tres fumadores (consumidores) sincronizados con un monitor, `wait()` y `notifyAll()`. Las reglas del enunciado (`synchronized` solo en el monitor, nada de `sleep()` dentro) resumen las buenas prácticas de este apartado.
 
 #### 📝 Actividades
 
@@ -841,6 +973,10 @@ Programar los hilos con `Thread` o `Runnable` y proteger los datos compartidos c
 | **Velocidad de comunicación** | Más lenta | Muy rápida |
 | **Riesgo principal** | Bloqueos en la comunicación | Condiciones de carrera |
 | **Si una parte falla** | Las demás siguen | Puede caer todo el proceso |
+
+> **📂 Material de clase**
+> - **Examen de los globos:** aplica las tres fases de diseño. Hay dos tipos de hilo (los que hinchan y los que pinchan) y un recurso compartido, `Globos`, que actúa como monitor. Limita a 3 los globos que se hinchan a la vez y despierta con `notifyAll()` a los hilos dormidos.
+> - **Ejercicios resumen del periodo extraordinario:** recopilan un ejercicio de cada bloque de la unidad (creación, `join()`, prioridades, sección crítica, semáforos y monitores). Sirven como repaso final.
 
 #### 📝 Actividades
 
@@ -1430,6 +1566,7 @@ PROGRAMACIÓN MULTIHILO
 │       ├── start()
 │       ├── join()
 │       ├── sleep()
+│       ├── yield()
 │       ├── interrupt()
 │       └── isAlive()
 │
@@ -1456,6 +1593,9 @@ PROGRAMACIÓN MULTIHILO
 │
 ├── Mecanismos de sincronización
 │   ├── Semáforos (Semaphore)
+│   │   ├── Ordenar hilos (valor 0)
+│   │   ├── Sección crítica (valor 1)
+│   │   └── Limitar accesos (valor N)
 │   ├── Mutex
 │   └── Monitores (synchronized)
 │       ├── Métodos sincronizados
@@ -1476,7 +1616,7 @@ PROGRAMACIÓN MULTIHILO
 - Los hilos de un proceso **comparten** código, datos y recursos, pero cada uno tiene su **propia pila**, registros y contador de programa.
 - Los procesos se comunican por streams; los hilos, a través de la **memoria compartida**.
 - En Java, un hilo se crea con `Runnable` o `Thread` y se arranca con `start()`, nunca llamando a `run()`.
-- `join()` espera a otro hilo, `sleep()` duerme el actual e `interrupt()` le pide que pare.
+- `join()` espera a otro hilo, `sleep()` duerme el actual, `yield()` cede la CPU e `interrupt()` le pide a un hilo que pare.
 - El **orden de ejecución** de los hilos lo decide el planificador y no está garantizado.
 - Compartir datos entre hilos provoca **condiciones de carrera**, inconsistencias de memoria, inanición, interbloqueos y bloqueos activos.
 - Una **sección crítica** es el código que accede a datos compartidos y debe ejecutarse de uno en uno.

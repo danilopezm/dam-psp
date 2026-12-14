@@ -1,6 +1,6 @@
 ## Indice
 
-- **UNIDAD 1. PROGRAMACIÓN DE SERVICIOS Y PROCESOS.**
+- **UNIDAD 1. PROGRAMACIÓN MULTIPROCESO.**
 
   [Apuntes de la Unidad 1.](Tema1/Apuntes.md)
 

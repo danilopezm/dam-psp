@@ -25,14 +25,14 @@ Cada bloque de teoría va acompañado de ejemplos para ejecutar en clase y de un
 
 | Paso | Teoría | Ejemplos de clase | Ejercicios |
 |---|---|---|---|
-| 1 | [Concepto de hilo](#1-concepto-de-hilo) y [multitarea](#2-multitarea-con-hilos) | `1.Ejemplo1` | Hoja 3, ejercicios 5 y 6 |
-| 2 | [Creación de hilos](#5-creación-de-hilos-en-java) | `2.CreaDosHilos`, `3.CreaDosHilosRunnable` | Hoja 3, ejercicios 1 y 3 |
-| 3 | [Gestión de hilos](#6-gestión-de-hilos) y [planificación](#7-planificación-de-hilos) | `4.UsoYield`, `5.UsoSleep`, `6.UsoJoin` | Hoja 3, ejercicios 2, 4, 7, 8 y 9 |
-| 4 | [Problemas de la concurrencia](#8-problemas-de-la-concurrencia) y [sincronización](#9-sincronización) | `7.EjemploSinSincronizar`, `7.1.SinSincronizar`, `7.3.SinSincronizarObj` | Hoja 4, ejercicio 6 |
-| 5 | [Métodos y bloques sincronizados](#104-métodos-sincronizados) | `7.EjemploSincronizado`, `7.EjemploSincronizadoObjeto`, `7.2.ConSincronizar`, `7.4.ConSincronizarObj` | Hoja 4, ejercicios 1 a 5 |
-| 6 | [Monitores: `wait()` y `notifyAll()`](#106-condiciones-wait-y-notify) | `8.ProductorConsumidor` | Hoja 5 |
-| 7 | [Semáforos](#101-semáforos) y [mutex](#102-mutex) | `9.SinSemaforos`, `10.UsoSemaforos`, `11.AccesoServidor`, `12.LectoresEscritores` | Hoja 6 |
-| 8 | [Programación multihilo](#11-programación-multihilo) | — | Hoja 7 |
+| 1 | [Concepto de hilo](#1-concepto-de-hilo) y [multitarea](#2-multitarea-con-hilos) | `1.Ejemplo1` | Hoja 2.1, ejercicios 5 y 6 |
+| 2 | [Creación de hilos](#5-creación-de-hilos-en-java) | `2.CreaDosHilos`, `3.CreaDosHilosRunnable` | Hoja 2.1, ejercicios 1 y 3 |
+| 3 | [Gestión de hilos](#6-gestión-de-hilos) y [planificación](#7-planificación-de-hilos) | `4.UsoYield`, `5.UsoSleep`, `6.UsoJoin` | Hoja 2.1, ejercicios 2, 4, 7, 8 y 9 |
+| 4 | [Problemas de la concurrencia](#8-problemas-de-la-concurrencia) y [sincronización](#9-sincronización) | `7.EjemploSinSincronizar`, `7.1.SinSincronizar`, `7.3.SinSincronizarObj` | Hoja 2.2, ejercicio 6 |
+| 5 | [Métodos y bloques sincronizados](#104-métodos-sincronizados) | `7.EjemploSincronizado`, `7.EjemploSincronizadoObjeto`, `7.2.ConSincronizar`, `7.4.ConSincronizarObj` | Hoja 2.2, ejercicios 1 a 5 |
+| 6 | [Monitores: `wait()` y `notifyAll()`](#106-condiciones-wait-y-notify) | `8.ProductorConsumidor` | Hoja 2.3 |
+| 7 | [Semáforos](#101-semáforos) y [mutex](#102-mutex) | `9.SinSemaforos`, `10.UsoSemaforos`, `11.AccesoServidor`, `12.LectoresEscritores` | Hoja 2.4 |
+| 8 | [Programación multihilo](#11-programación-multihilo) | — | Hoja 2.5 |
 
 ## 1. CONCEPTO DE HILO
 
@@ -95,7 +95,7 @@ System.out.println(Thread.currentThread().getName());   // main
 > - Tienes abiertos a la vez Spotify y Visual Studio Code.
 > - WhatsApp Desktop recibe un mensaje mientras estás escribiendo otro.
 > - Un videojuego calcula las físicas mientras dibuja la pantalla.
-> - El programa Java del ejercicio 17 de la Hoja 2 lanza `Aleatorio`.
+> - El programa Java del ejercicio 5 de la Hoja 1.2 lanza `Aleatorio`.
 
 > **Actividad 2. Hilos en tu día a día**.  
 > 
@@ -122,8 +122,8 @@ La **multitarea** con hilos consiste en ejecutar varios hilos de forma simultán
 
 **Ejercicios**
 
-- Hoja 3, ejercicio 5 (Las cajas del supermercado): dos cajeras cobran a dos clientes, primero sin hilos y después con hilos. La comparación del tiempo total (26 s frente a 15 s) muestra la ventaja de la multitarea.
-- Hoja 3, ejercicio 6 (Comprobador de palíndromos): siete hilos trabajan a la vez y el programa tarda lo mismo que uno solo.
+- Hoja 2.1, ejercicio 5 (Las cajas del supermercado): dos cajeras cobran a dos clientes, primero sin hilos y después con hilos. La comparación del tiempo total (26 s frente a 15 s) muestra la ventaja de la multitarea.
+- Hoja 2.1, ejercicio 6 (Comprobador de palíndromos): siete hilos trabajan a la vez y el programa tarda lo mismo que uno solo.
 
 #### 📝 Actividades
 
@@ -364,8 +364,8 @@ En los ejemplos anteriores, unas veces se imprime primero el mensaje del hilo pr
 
 **Ejercicios**
 
-- Hoja 3, ejercicio 1 (Sumas en paralelo): tres hilos calculan sumas independientes.
-- Hoja 3, ejercicio 3 (TIC-TAC): dos hilos escriben TIC y TAC. Su primera cuestión (¿se alternan?) resume la idea de este apartado: el orden no está garantizado.
+- Hoja 2.1, ejercicio 1 (Sumas en paralelo): tres hilos calculan sumas independientes.
+- Hoja 2.1, ejercicio 3 (TIC-TAC): dos hilos escriben TIC y TAC. Su primera cuestión (¿se alternan?) resume la idea de este apartado: el orden no está garantizado.
 
 #### 📝 Actividades
 
@@ -458,10 +458,10 @@ public void run() {
 
 **Ejercicios**
 
-- Hoja 3, ejercicio 4 (Contador de líneas de ficheros): un hilo por fichero; el `main` espera a todos con `join()`.
-- Hoja 3, ejercicio 7 (Detener la reproducción): detener un hilo con una variable `volatile` y con `interrupt()`, y comparar ambas formas.
-- Hoja 3, ejercicio 8 (Adivinar el número con límite de tiempo): un hilo controla el tiempo con `sleep()` y consulta una variable de otro hilo. Introduce los hilos demonio.
-- Hoja 3, ejercicio 9 (Cadena de hilos): cada hilo crea a su hijo y espera con `join()` a que termine.
+- Hoja 2.1, ejercicio 4 (Contador de líneas de ficheros): un hilo por fichero; el `main` espera a todos con `join()`.
+- Hoja 2.1, ejercicio 7 (Detener la reproducción): detener un hilo con una variable `volatile` y con `interrupt()`, y comparar ambas formas.
+- Hoja 2.1, ejercicio 8 (Adivinar el número con límite de tiempo): un hilo controla el tiempo con `sleep()` y consulta una variable de otro hilo. Introduce los hilos demonio.
+- Hoja 2.1, ejercicio 9 (Cadena de hilos): cada hilo crea a su hijo y espera con `join()` a que termine.
 
 #### 📝 Actividades
 
@@ -499,7 +499,7 @@ Java permite indicar una **prioridad** entre 1 (`Thread.MIN_PRIORITY`) y 10 (`Th
 
 **Ejercicios**
 
-- Hoja 3, ejercicio 2 (Datos de un hilo): tres hilos con distinta prioridad muestran su nombre, su prioridad y su identificador. Sirve para comprobar que una prioridad mayor no garantiza ejecutarse antes.
+- Hoja 2.1, ejercicio 2 (Datos de un hilo): tres hilos con distinta prioridad muestran su nombre, su prioridad y su identificador. Sirve para comprobar que una prioridad mayor no garantiza ejecutarse antes.
 
 ---
 
@@ -566,7 +566,7 @@ Se produce un **interbloqueo** (*deadlock*) cuando dos o más hilos esperan inde
 
 > **Ejemplo real:** dos personas quieren cenar y necesitan tenedor **y** cuchillo. Ana coge el tenedor y Luis coge el cuchillo. Ana espera a que Luis suelte el cuchillo y Luis espera a que Ana suelte el tenedor. Nadie cena nunca. Lo puedes ver en el [Ejemplo 8](#ejemplo-8-interbloqueo-el-tenedor-y-el-cuchillo).
 
-> **Relación con la Unidad 1:** en el ejercicio 18 de la Hoja 2, si el padre no hace `flush()`, el padre espera la respuesta del hijo y el hijo espera los datos del padre. Es un interbloqueo entre procesos.
+> **Relación con la Unidad 1:** en el ejercicio 6 de la Hoja 1.2, si el padre no hace `flush()`, el padre espera la respuesta del hijo y el hijo espera los datos del padre. Es un interbloqueo entre procesos.
 
 ### 8.5. BLOQUEO ACTIVO
 
@@ -583,8 +583,8 @@ El **bloqueo activo** (*livelock*) es parecido al interbloqueo, pero los hilos *
 
 **Ejercicios**
 
-- Hoja 4, ejercicio 1 (Contador de visitas de una web): sin sincronizar se pierden visitas.
-- Hoja 4, ejercicio 4 (Retirada de efectivo): condición de carrera del tipo "comprobar y actuar", como en el [Ejemplo 5](#ejemplo-5-condición-de-carrera-la-última-entrada).
+- Hoja 2.2, ejercicio 1 (Contador de visitas de una web): sin sincronizar se pierden visitas.
+- Hoja 2.2, ejercicio 4 (Retirada de efectivo): condición de carrera del tipo "comprobar y actuar", como en el [Ejemplo 5](#ejemplo-5-condición-de-carrera-la-última-entrada).
 
 #### 📝 Actividades
 
@@ -692,7 +692,7 @@ Para implementar una sección crítica se necesita un **mecanismo de sincronizac
 
 **Ejercicios**
 
-- Hoja 4, ejercicio 6 (Máximo de un array): diez hilos buscan el máximo, cada uno en su tramo del array. No necesita sincronización porque cada hilo lee y escribe solo sus propios datos, es decir, se cumplen las condiciones de Bernstein.
+- Hoja 2.2, ejercicio 6 (Máximo de un array): diez hilos buscan el máximo, cada uno en su tramo del array. No necesita sincronización porque cada hilo lee y escribe solo sus propios datos, es decir, se cumplen las condiciones de Bernstein.
 
 #### 📝 Actividades
 
@@ -803,11 +803,11 @@ plazas.release();   // salir
 
 **Ejercicios**
 
-- Hoja 6, ejercicio 3 (Garaje): uso 3. Es el mismo planteamiento que el [Ejemplo 7](#ejemplo-7-semáforo-el-parking).
-- Hoja 6, ejercicio 5 (Documento compartido de clase): uso 3, con el esquema de `12.LectoresEscritores`.
-- Hoja 6, ejercicio 6 (Llegada del profesor): uso 1. Los alumnos hacen `acquire()` sobre un semáforo a 0 y el profesor, al llegar, libera un permiso por alumno.
-- Hoja 6, ejercicio 7 (Orden de ejecución de siete tareas): uso 1 con varios semáforos encadenados.
-- Hoja 7, ejercicio 1 (Cadena de montaje): combina los tres usos: posiciones libres, productos de cada tipo y dos mutex.
+- Hoja 2.4, ejercicio 3 (Garaje): uso 3. Es el mismo planteamiento que el [Ejemplo 7](#ejemplo-7-semáforo-el-parking).
+- Hoja 2.4, ejercicio 5 (Documento compartido de clase): uso 3, con el esquema de `12.LectoresEscritores`.
+- Hoja 2.4, ejercicio 6 (Llegada del profesor): uso 1. Los alumnos hacen `acquire()` sobre un semáforo a 0 y el profesor, al llegar, libera un permiso por alumno.
+- Hoja 2.4, ejercicio 7 (Orden de ejecución de siete tareas): uso 1 con varios semáforos encadenados.
+- Hoja 2.5, ejercicio 1 (Cadena de montaje): combina los tres usos: posiciones libres, productos de cada tipo y dos mutex.
 
 ### 10.2. MUTEX
 
@@ -833,9 +833,9 @@ signal(S);
 
 **Ejercicios**
 
-- Hoja 6, ejercicio 1 (Contador de visitas con semáforo): el ejercicio 1 de la Hoja 4 resuelto con un mutex.
-- Hoja 6, ejercicio 2 (Escritura compartida con semáforo): el ejercicio 5 de la Hoja 4 resuelto con un mutex.
-- Hoja 6, ejercicio 4 (Túnel de un solo carril): solo un vehículo dentro del túnel a la vez.
+- Hoja 2.4, ejercicio 1 (Contador de visitas con semáforo): el ejercicio 1 de la Hoja 2.2 resuelto con un mutex.
+- Hoja 2.4, ejercicio 2 (Escritura compartida con semáforo): el ejercicio 5 de la Hoja 2.2 resuelto con un mutex.
+- Hoja 2.4, ejercicio 4 (Túnel de un solo carril): solo un vehículo dentro del túnel a la vez.
 
 ### 10.3. MONITORES
 
@@ -909,12 +909,12 @@ Es una **sincronización de grano fino**: si un método tiene 50 líneas y solo 
 
 **Ejercicios**
 
-- Hoja 4, ejercicios 1 y 2 (Contador de visitas de una web y Contador de plazas ocupadas): métodos sincronizados sobre un contador compartido. Son variantes del [Ejemplo 6](#ejemplo-6-condición-de-carrera-con-un-contador-y-sus-soluciones).
-- Hoja 4, ejercicio 3 (Cuenta bancaria compartida): ingresar y consultar deben formar una única sección crítica, por lo que se necesita un bloque sincronizado.
-- Hoja 4, ejercicio 4 (Retirada de efectivo): comprobar el saldo y retirar deben estar en la misma sección crítica.
-- Hoja 4, ejercicio 5 (Escritura compartida en un fichero): la sección crítica es la frase completa, no cada palabra.
+- Hoja 2.2, ejercicios 1 y 2 (Contador de visitas de una web y Contador de plazas ocupadas): métodos sincronizados sobre un contador compartido. Son variantes del [Ejemplo 6](#ejemplo-6-condición-de-carrera-con-un-contador-y-sus-soluciones).
+- Hoja 2.2, ejercicio 3 (Cuenta bancaria compartida): ingresar y consultar deben formar una única sección crítica, por lo que se necesita un bloque sincronizado.
+- Hoja 2.2, ejercicio 4 (Retirada de efectivo): comprobar el saldo y retirar deben estar en la misma sección crítica.
+- Hoja 2.2, ejercicio 5 (Escritura compartida en un fichero): la sección crítica es la frase completa, no cada palabra.
 
-> **Ojo con `sleep()` dentro de `synchronized`:** mientras un hilo duerme dentro de un método o bloque sincronizado, **no suelta el monitor**, y los demás hilos tienen que esperar. En el ejemplo `7.EjemploSincronizado` se hace a propósito para que se note el efecto, pero en un programa real conviene dormir **fuera** de la sección crítica. Es una de las reglas del problema de los fumadores (Hoja 7, ejercicio 2).
+> **Ojo con `sleep()` dentro de `synchronized`:** mientras un hilo duerme dentro de un método o bloque sincronizado, **no suelta el monitor**, y los demás hilos tienen que esperar. En el ejemplo `7.EjemploSincronizado` se hace a propósito para que se note el efecto, pero en un programa real conviene dormir **fuera** de la sección crítica. Es una de las reglas del problema de los fumadores (Hoja 2.5, ejercicio 2).
 
 ### 10.6. CONDICIONES: `wait()` Y `notify()`
 
@@ -967,11 +967,11 @@ Tres reglas importantes:
 
 **Ejercicios**
 
-- Hoja 5, ejercicio 1 (Buzón de correo): el mismo esquema que `8.ProductorConsumidor`, con mensajes de texto.
-- Hoja 5, ejercicio 2 (Control de aforo de un parque) y ejercicio 4 (Escritor y lector sobre un array): monitores que obligan a alternar dos operaciones mediante un turno.
-- Hoja 5, ejercicio 3 (Barra de una cocina): productor-consumidor con un búfer de varias posiciones, como el mostrador del [Ejemplo 9](#ejemplo-9-productor-consumidor-la-panadería).
-- Hoja 5, ejercicio 5 (Diario compartido): productor-consumidor en el que el recurso compartido es un fichero, con una terminación ordenada.
-- Hoja 7, ejercicio 2 (Problema de los fumadores): un estanquero y tres fumadores sincronizados con un monitor. Sus reglas (`synchronized` solo en el monitor y ningún `sleep()` dentro) resumen las buenas prácticas de este apartado.
+- Hoja 2.3, ejercicio 1 (Buzón de correo): el mismo esquema que `8.ProductorConsumidor`, con mensajes de texto.
+- Hoja 2.3, ejercicio 2 (Control de aforo de un parque) y ejercicio 4 (Escritor y lector sobre un array): monitores que obligan a alternar dos operaciones mediante un turno.
+- Hoja 2.3, ejercicio 3 (Barra de una cocina): productor-consumidor con un búfer de varias posiciones, como el mostrador del [Ejemplo 9](#ejemplo-9-productor-consumidor-la-panadería).
+- Hoja 2.3, ejercicio 5 (Diario compartido): productor-consumidor en el que el recurso compartido es un fichero, con una terminación ordenada.
+- Hoja 2.5, ejercicio 2 (Problema de los fumadores): un estanquero y tres fumadores sincronizados con un monitor. Sus reglas (`synchronized` solo en el monitor y ningún `sleep()` dentro) resumen las buenas prácticas de este apartado.
 
 #### 📝 Actividades
 
@@ -1038,8 +1038,8 @@ Programar los hilos con `Thread` o `Runnable` y proteger los datos compartidos c
 
 **Ejercicios**
 
-- Hoja 7, ejercicio 3 (Globos): aplica las tres fases de diseño. Hay dos tipos de hilo (los que hinchan y los que pinchan) y un recurso compartido, `Globos`, que actúa como monitor.
-- Hoja 7 completa: problemas de sincronización similares a los de la prueba de evaluación.
+- Hoja 2.5, ejercicio 3 (Globos): aplica las tres fases de diseño. Hay dos tipos de hilo (los que hinchan y los que pinchan) y un recurso compartido, `Globos`, que actúa como monitor.
+- Hoja 2.5 completa: problemas de sincronización similares a los de la prueba de evaluación.
 
 #### 📝 Actividades
 

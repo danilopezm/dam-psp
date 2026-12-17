@@ -24,3 +24,45 @@
 #main_content_wrap .inner {
   padding: 20px 0;
 }
+
+/* Barra de navegación de cada unidad: Teoría / Actividades / Ejemplos */
+.unidad-nav {
+  background: #f3f3f3;
+  border-bottom: 1px solid #d5d5d5;
+}
+
+.unidad-nav .inner {
+  padding: 10px 0;
+  text-align: center;
+}
+
+.unidad-nav a {
+  display: inline-block;
+  margin: 0 6px;
+  padding: 4px 14px;
+  color: #333;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 3px;
+}
+
+.unidad-nav a:hover {
+  border-color: #bbb;
+  background: #fff;
+}
+
+.unidad-nav a.activo {
+  font-weight: bold;
+  background: #fff;
+  border-color: #999;
+}
+
+.unidad-nav .sep {
+  color: #aaa;
+}
+
+/* Tabla del índice general */
+.indice-unidades td,
+.indice-unidades th {
+  vertical-align: top;
+}

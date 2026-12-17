@@ -4,7 +4,7 @@ unidad: 2
 seccion: actividades
 ---
 
-Actividades para trabajar en clase la teoría de la unidad. Cada bloque indica el apartado de la [teoría](Apuntes.md) con el que se relaciona.
+📝 Actividades para trabajar en clase la teoría de la unidad. Se hacen después de explicar cada apartado: cada bloque indica el apartado de la [teoría](Apuntes.md) con el que se relaciona.
 
 ## Índice
 
@@ -31,7 +31,7 @@ Actividades para trabajar en clase la teoría de la unidad. Cada bloque indica e
 
 Teoría relacionada: [1. Concepto de hilo](Apuntes.md#1-concepto-de-hilo)
 
-### Actividad 1. Proceso o hilo
+#### Actividad 1. Proceso o hilo
 
 Indica en cada caso si se trata de **dos procesos** o de **dos hilos** de un mismo proceso, y justifica tu respuesta:
 - Tienes abiertos a la vez Spotify y Visual Studio Code.
@@ -39,7 +39,7 @@ Indica en cada caso si se trata de **dos procesos** o de **dos hilos** de un mis
 - Un videojuego calcula las físicas mientras dibuja la pantalla.
 - El programa Java del ejercicio 5 de la Hoja 1.2 lanza `Aleatorio`.
 
-### Actividad 2. Hilos en tu día a día
+#### Actividad 2. Hilos en tu día a día
 
 Elige una aplicación que uses habitualmente (navegador, juego, app de mensajería, editor de vídeo…) y describe **tres tareas** que creas que realiza en hilos distintos. Explica qué pasaría si todas se hicieran en un solo hilo.
 
@@ -49,7 +49,7 @@ Elige una aplicación que uses habitualmente (navegador, juego, app de mensajer�
 
 Teoría relacionada: [2. Multitarea con hilos](Apuntes.md#2-multitarea-con-hilos)
 
-### Actividad 3. Una aplicación que se congela
+#### Actividad 3. Una aplicación que se congela
 
 Seguro que alguna vez una aplicación se ha quedado "congelada" (*No responde*) mientras hacía algo. Describe un caso que te haya pasado y explica, usando el concepto de hilo, por qué crees que ocurrió y cómo se podría haber evitado.
 
@@ -59,7 +59,7 @@ Seguro que alguna vez una aplicación se ha quedado "congelada" (*No responde*) 
 
 Teoría relacionada: [3. Recursos compartidos por hilos](Apuntes.md#3-recursos-compartidos-por-hilos)
 
-### Actividad 4. ¿Compartido o propio?
+#### Actividad 4. ¿Compartido o propio?
 
 En el siguiente código, dos hilos ejecutan el método `contar()` sobre el mismo objeto. Indica qué variables son **compartidas** por los dos hilos y cuáles son **propias** de cada uno:
 ```java
@@ -84,7 +84,7 @@ class Contador {
 
 Teoría relacionada: [4. Estados de un hilo](Apuntes.md#4-estados-de-un-hilo)
 
-### Actividad 5. Los estados en un supermercado
+#### Actividad 5. Los estados en un supermercado
 
 Una cajera de supermercado se comporta como un hilo. Indica qué estado corresponde a cada situación:
 - Ha fichado, pero todavía no ha abierto su caja.
@@ -99,11 +99,11 @@ Una cajera de supermercado se comporta como un hilo. Indica qué estado correspo
 
 Teoría relacionada: [5. Creación de hilos en Java](Apuntes.md#5-creación-de-hilos-en-java)
 
-### Actividad 6. Varias ejecuciones
+#### Actividad 6. Varias ejecuciones
 
 Copia el ejemplo del apartado 5.1, ejecútalo **cinco veces** y anota en qué orden aparecen los mensajes. ¿Sale siempre igual? Explica por qué.
 
-### Actividad 7. `start()` o `run()`
+#### Actividad 7. `start()` o `run()`
 
 Ejecuta el siguiente código y explica la diferencia entre las dos líneas de salida:
 ```java
@@ -119,7 +119,7 @@ hilo.start();
 
 Teoría relacionada: [6. Gestión de hilos](Apuntes.md#6-gestión-de-hilos)
 
-### Actividad 8. Equivalencias
+#### Actividad 8. Equivalencias
 
 Relaciona cada situación con el método de `Thread` que utilizarías:
 - Un programa de copias de seguridad debe esperar a que terminen los tres hilos que copian carpetas antes de mostrar "Copia completada".
@@ -133,7 +133,7 @@ Relaciona cada situación con el método de `Thread` que utilizarías:
 
 Teoría relacionada: [8. Problemas de la concurrencia](Apuntes.md#8-problemas-de-la-concurrencia)
 
-### Actividad 9. Identifica el problema
+#### Actividad 9. Identifica el problema
 
 Indica qué problema de concurrencia describe cada situación:
 - Dos cajeros automáticos retiran 100 € a la vez de una cuenta con 150 €, y los dos lo permiten.
@@ -142,7 +142,7 @@ Indica qué problema de concurrencia describe cada situación:
 - Dos robots de un almacén se encuentran de frente y los dos giran a la vez hacia el mismo lado una y otra vez.
 - Un hilo marca `terminado = true`, pero otro hilo sigue viendo `false` y no se entera.
 
-### Actividad 10. Reproduce la tabla
+#### Actividad 10. Reproduce la tabla
 
 Partiendo de `cuenta = 10`, construye una tabla como la del apartado 8.1 en la que el resultado final sea **11** en lugar de 9.
 
@@ -152,7 +152,7 @@ Partiendo de `cuenta = 10`, construye una tabla como la del apartado 8.1 en la q
 
 Teoría relacionada: [9. Sincronización](Apuntes.md#9-sincronización)
 
-### Actividad 11. Condiciones de Bernstein
+#### Actividad 11. Condiciones de Bernstein
 
 Indica qué parejas de instrucciones pueden ejecutarse en paralelo según las condiciones de Bernstein. Para las que no, indica qué condición incumplen:
 ```java
@@ -163,7 +163,7 @@ S4: total = precio - descuento;
 ```
 Parejas: S1-S2, S1-S3, S1-S4, S2-S4.
 
-### Actividad 12. Encuentra la sección crítica
+#### Actividad 12. Encuentra la sección crítica
 
 Una aplicación de reservas de un restaurante permite que varios usuarios reserven mesa a la vez. Cada petición se atiende en un hilo que ejecuta este método. Señala qué líneas forman la sección crítica y explica qué podría pasar si dos hilos las ejecutan a la vez:
 ```java
@@ -185,7 +185,7 @@ void reservar(String cliente) {
 
 Teoría relacionada: [10. Mecanismos de sincronización](Apuntes.md#10-mecanismos-de-sincronización)
 
-### Actividad 13. Semáforos en la vida real
+#### Actividad 13. Semáforos en la vida real
 
 Indica con qué valor inicializarías un semáforo para controlar cada situación, y si sería un mutex:
 - Una sala de estudio de la biblioteca con 20 puestos.
@@ -193,11 +193,11 @@ Indica con qué valor inicializarías un semáforo para controlar cada situació
 - Un centro de lavado con 4 boxes.
 - Una impresora compartida por toda la clase.
 
-### Actividad 14. Sigue el semáforo
+#### Actividad 14. Sigue el semáforo
 
 Un semáforo controla las 2 pistas de una pista de pádel y empieza con valor 2. Llegan cuatro parejas (A, B, C y D) en ese orden y luego la pareja A termina. Completa una tabla con el valor del semáforo y quién está jugando y quién esperando después de cada acción.
 
-### Actividad 15. Arregla la reserva
+#### Actividad 15. Arregla la reserva
 
 Modifica el método `reservar()` de la Actividad 12 para que sea seguro cuando lo usan varios hilos a la vez. Hazlo de dos formas: con un **método sincronizado** y con un **bloque sincronizado**. ¿Cuál es mejor en este caso? ¿Por qué?
 
@@ -207,7 +207,7 @@ Modifica el método `reservar()` de la Actividad 12 para que sea seguro cuando l
 
 Teoría relacionada: [11. Programación multihilo](Apuntes.md#11-programación-multihilo)
 
-### Actividad 16. Diseña una aplicación multihilo
+#### Actividad 16. Diseña una aplicación multihilo
 
 Una aplicación de **videollamadas** debe capturar la cámara, capturar el micrófono, enviar los datos por la red, recibir los datos del otro usuario y mostrarlos en pantalla, y permitir escribir en el chat. Aplica las tres fases de diseño:
 - Enumera las tareas (descomposición funcional).

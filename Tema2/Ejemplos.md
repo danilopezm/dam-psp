@@ -4,7 +4,7 @@ unidad: 2
 seccion: ejemplos
 ---
 
-Ejemplos completos y probados para ejecutar y analizar en clase. Cada ejemplo amplía uno o varios apartados de la [teoría](Apuntes.md).
+Ejemplos completos y probados que explican paso a paso la [teoría](Apuntes.md) y sirven de ayuda para resolver las 💻 hojas de ejercicios, disponibles en Classroom. En cada ejemplo se indica el apartado de teoría que amplía y la hoja con la que ayuda.
 
 ## Índice
 
@@ -23,6 +23,8 @@ Ejemplos completos y probados para ejecutar y analizar en clase. Cada ejemplo am
 ## Ejemplo 1: Tres formas de crear un hilo
 
 Teoría relacionada: [5. Creación de hilos en Java](Apuntes.md#5-creación-de-hilos-en-java)
+
+💻 Te ayuda con: Hoja 2.1
 
 ```java
 public class CrearHilos {
@@ -81,6 +83,8 @@ Hay **cuatro hilos**: el principal (`main`) y los tres creados. El orden de los 
 
 Teoría relacionada: [5. Creación de hilos en Java](Apuntes.md#5-creación-de-hilos-en-java)
 
+💻 Te ayuda con: Hoja 2.1
+
 ```java
 public class StartRun {
     public static void main(String[] args) {
@@ -114,6 +118,8 @@ Me ejecuta: Thread-0
 ## Ejemplo 3: Esperar a otros hilos con `join()`
 
 Teoría relacionada: [6.1. Esperar a otro hilo: `join()`](Apuntes.md#61-esperar-a-otro-hilo-join)
+
+💻 Te ayuda con: Hoja 2.1
 
 Dos hilos preparan la cena a la vez y el hilo principal espera a que terminen los dos antes de anunciar que está lista.
 
@@ -173,6 +179,8 @@ Los dos platos se preparan **a la vez**: el programa tarda unos 2 segundos, no 3
 
 Teoría relacionada: [6.4. Interrumpir un hilo: `interrupt()`](Apuntes.md#64-interrumpir-un-hilo-interrupt)
 
+💻 Te ayuda con: Hoja 2.1
+
 ```java
 public class Descarga {
     public static void main(String[] args) throws InterruptedException {
@@ -223,6 +231,8 @@ El hilo principal no "mata" la descarga: le **avisa** con `interrupt()`. El `sle
 ## Ejemplo 5: Condición de carrera: la última entrada
 
 Teoría relacionada: [8.1. Condición de carrera](Apuntes.md#81-condición-de-carrera)
+
+💻 Te ayuda con: Hoja 2.2
 
 Queda una entrada y dos personas intentan comprarla a la vez. El `sleep()` simula el tiempo que tarda el pago.
 
@@ -288,6 +298,8 @@ Ahora solo un hilo puede estar dentro de `comprar()` a la vez: el segundo espera
 ## Ejemplo 6: Condición de carrera con un contador y sus soluciones
 
 Teoría relacionada: [9.2. Operación atómica](Apuntes.md#92-operación-atómica) y [10.4. Métodos sincronizados](Apuntes.md#104-métodos-sincronizados)
+
+💻 Te ayuda con: Hoja 2.2
 
 Un hilo suma 1 cien mil veces y otro resta 1 cien mil veces. El resultado debería ser 0.
 
@@ -379,6 +391,8 @@ Resultado: 0 (debería ser 0)
 
 Teoría relacionada: [10.1. Semáforos](Apuntes.md#101-semáforos)
 
+💻 Te ayuda con: Hoja 2.4
+
 Un parking tiene 3 plazas y llegan 5 coches. Cada coche está aparcado 1 segundo.
 
 ```java
@@ -439,6 +453,8 @@ Llegan los 5 coches, pero solo entran 3. Los otros dos esperan en `acquire()` y 
 
 Teoría relacionada: [8.4. Interbloqueo](Apuntes.md#84-interbloqueo)
 
+💻 Te ayuda con: Hoja 2.5
+
 ```java
 public class Interbloqueo {
     static final Object tenedor  = new Object();
@@ -498,6 +514,8 @@ El programa **se queda colgado para siempre**, sin ningún mensaje de error. Hay
 ## Ejemplo 9: Productor-consumidor: la panadería
 
 Teoría relacionada: [10.6. Condiciones: `wait()` y `notify()`](Apuntes.md#106-condiciones-wait-y-notify)
+
+💻 Te ayuda con: Hoja 2.3
 
 Un panadero (productor) pone panes en un mostrador con capacidad para 3. Dos clientes (consumidores) compran.
 

@@ -1,7 +1,8 @@
 ---
 unit_title: "Unidad 2. Programación multihilo."
+unidad: 2
+seccion: teoria
 ---
-[Volver a Inicio](../README.md)
 
 ## Indice
 
@@ -87,21 +88,7 @@ System.out.println(Thread.currentThread().getName());   // main
 
 - `1.Ejemplo1`: obtiene el hilo principal con `Thread.currentThread()` y muestra su nombre, su identificador y su prioridad. Demuestra que todo programa se ejecuta, como mínimo, en un hilo.
 
-#### 📝 Actividades
-
-> **Actividad 1. Proceso o hilo**.  
-> 
-> Indica en cada caso si se trata de **dos procesos** o de **dos hilos** de un mismo proceso, y justifica tu respuesta:
-> - Tienes abiertos a la vez Spotify y Visual Studio Code.
-> - WhatsApp Desktop recibe un mensaje mientras estás escribiendo otro.
-> - Un videojuego calcula las físicas mientras dibuja la pantalla.
-> - El programa Java del ejercicio 5 de la Hoja 1.2 lanza `Aleatorio`.
-
-> **Actividad 2. Hilos en tu día a día**.  
-> 
-> Elige una aplicación que uses habitualmente (navegador, juego, app de mensajería, editor de vídeo…) y describe **tres tareas** que creas que realiza en hilos distintos. Explica qué pasaría si todas se hicieran en un solo hilo.
-
-[Volver a Inicio](../README.md)
+> **Para practicar en clase:** [Actividad 1](Actividades.md#actividad-1-proceso-o-hilo) y [Actividad 2](Actividades.md#actividad-2-hilos-en-tu-día-a-día).
 
 ---
 
@@ -125,11 +112,7 @@ La **multitarea** con hilos consiste en ejecutar varios hilos de forma simultán
 - Hoja 2.1, ejercicio 5 (Las cajas del supermercado): dos cajeras cobran a dos clientes, primero sin hilos y después con hilos. La comparación del tiempo total (26 s frente a 15 s) muestra la ventaja de la multitarea.
 - Hoja 2.1, ejercicio 6 (Comprobador de palíndromos): siete hilos trabajan a la vez y el programa tarda lo mismo que uno solo.
 
-#### 📝 Actividades
-
-> **Actividad 3. Una aplicación que se congela**.  
-> 
-> Seguro que alguna vez una aplicación se ha quedado "congelada" (*No responde*) mientras hacía algo. Describe un caso que te haya pasado y explica, usando el concepto de hilo, por qué crees que ocurrió y cómo se podría haber evitado.
+> **Para practicar en clase:** [Actividad 3](Actividades.md#actividad-3-una-aplicación-que-se-congela).
 
 ---
 
@@ -161,28 +144,7 @@ Los procesos mantienen su propio espacio de memoria y sus propios recursos. Los 
 - Las **variables locales** de un método son seguras: cada hilo tiene la suya en su pila.
 - Los **atributos de un objeto compartido** y las variables `static` los ven todos los hilos. Ahí es donde aparecen los problemas del apartado 8.
 
-#### 📝 Actividades
-
-> **Actividad 4. ¿Compartido o propio?**  
-> 
-> En el siguiente código, dos hilos ejecutan el método `contar()` sobre el mismo objeto. Indica qué variables son **compartidas** por los dos hilos y cuáles son **propias** de cada uno:
-> ```java
-> class Contador {
->     static int total = 0;
->     int visitas = 0;
->
->     void contar() {
->         int parcial = 0;
->         for (int i = 0; i < 10; i++) {
->             parcial++;
->         }
->         visitas += parcial;
->         total += parcial;
->     }
-> }
-> ```
-
-[Volver a Inicio](../README.md)
+> **Para practicar en clase:** [Actividad 4](Actividades.md#actividad-4-compartido-o-propio).
 
 ---
 
@@ -255,18 +217,7 @@ System.out.println(hilo.getState());   // TERMINATED
 
 > **Un hilo terminado no se puede reiniciar.** Si se vuelve a llamar a `start()` sobre un hilo que ya ha terminado (o que ya se había arrancado), Java lanza `IllegalThreadStateException`. Para repetir la tarea hay que crear un objeto `Thread` nuevo.
 
-#### 📝 Actividades
-
-> **Actividad 5. Los estados en un supermercado**.  
-> 
-> Una cajera de supermercado se comporta como un hilo. Indica qué estado corresponde a cada situación:
-> - Ha fichado, pero todavía no ha abierto su caja.
-> - Está pasando los productos de un cliente por el lector.
-> - Está esperando a que un cliente encuentre la tarjeta en el bolso.
-> - Su caja está abierta y lista, pero el encargado le ha pedido que espere porque otra cajera está usando la impresora de tickets compartida.
-> - Ha terminado su turno y se ha ido a casa.
-
-[Volver a Inicio](../README.md)
+> **Para practicar en clase:** [Actividad 5](Actividades.md#actividad-5-los-estados-en-un-supermercado).
 
 ---
 
@@ -367,23 +318,7 @@ En los ejemplos anteriores, unas veces se imprime primero el mensaje del hilo pr
 - Hoja 2.1, ejercicio 1 (Sumas en paralelo): tres hilos calculan sumas independientes.
 - Hoja 2.1, ejercicio 3 (TIC-TAC): dos hilos escriben TIC y TAC. Su primera cuestión (¿se alternan?) resume la idea de este apartado: el orden no está garantizado.
 
-#### 📝 Actividades
-
-> **Actividad 6. Varias ejecuciones**.  
-> 
-> Copia el ejemplo del apartado 5.1, ejecútalo **cinco veces** y anota en qué orden aparecen los mensajes. ¿Sale siempre igual? Explica por qué.
-
-> **Actividad 7. `start()` o `run()`**.  
-> 
-> Ejecuta el siguiente código y explica la diferencia entre las dos líneas de salida:
-> ```java
-> Runnable tarea = () -> System.out.println("Me ejecuta: " + Thread.currentThread().getName());
-> Thread hilo = new Thread(tarea);
-> hilo.run();
-> hilo.start();
-> ```
-
-[Volver a Inicio](../README.md)
+> **Para practicar en clase:** [Actividad 6](Actividades.md#actividad-6-varias-ejecuciones) y [Actividad 7](Actividades.md#actividad-7-start-o-run).
 
 ---
 
@@ -463,17 +398,7 @@ public void run() {
 - Hoja 2.1, ejercicio 8 (Adivinar el número con límite de tiempo): un hilo controla el tiempo con `sleep()` y consulta una variable de otro hilo. Introduce los hilos demonio.
 - Hoja 2.1, ejercicio 9 (Cadena de hilos): cada hilo crea a su hijo y espera con `join()` a que termine.
 
-#### 📝 Actividades
-
-> **Actividad 8. Equivalencias**.  
-> 
-> Relaciona cada situación con el método de `Thread` que utilizarías:
-> - Un programa de copias de seguridad debe esperar a que terminen los tres hilos que copian carpetas antes de mostrar "Copia completada".
-> - Un juego quiere que un enemigo se mueva una casilla cada segundo.
-> - El usuario pulsa "Cancelar" en una descarga que se está haciendo en otro hilo.
-> - Antes de mostrar los resultados, el programa quiere comprobar si el hilo de cálculo sigue trabajando.
-
-[Volver a Inicio](../README.md)
+> **Para practicar en clase:** [Actividad 8](Actividades.md#actividad-8-equivalencias).
 
 ---
 
@@ -544,7 +469,7 @@ Supongamos que `cuenta` vale 10 y dos hilos, uno que suma 1 y otro que resta 1, 
 
 El resultado debería ser 10 (+1 −1), pero es 9: **la suma se ha perdido**. Si los pasos se hubieran mezclado de otra forma, el resultado podría haber sido 11 o el correcto, 10.
 
-> **Ejemplo real:** queda **una sola entrada** para un concierto y dos personas pulsan "Comprar" a la vez. Las dos comprueban que queda una, las dos pagan y se venden dos entradas para el mismo asiento. Lo puedes ver en el [Ejemplo 5](#ejemplo-5-condición-de-carrera-la-última-entrada).
+> **Ejemplo real:** queda **una sola entrada** para un concierto y dos personas pulsan "Comprar" a la vez. Las dos comprueban que queda una, las dos pagan y se venden dos entradas para el mismo asiento. Lo puedes ver en el [Ejemplo 5](Ejemplos.md#ejemplo-5-condición-de-carrera-la-última-entrada).
 
 ### 8.2. INCONSISTENCIA DE MEMORIA
 
@@ -564,7 +489,7 @@ Se produce cuando un hilo **nunca llega a obtener** un recurso porque los demás
 
 Se produce un **interbloqueo** (*deadlock*) cuando dos o más hilos esperan indefinidamente un evento que solo puede provocar otro de los hilos bloqueados. Como todos esperan, ninguno avanza.
 
-> **Ejemplo real:** dos personas quieren cenar y necesitan tenedor **y** cuchillo. Ana coge el tenedor y Luis coge el cuchillo. Ana espera a que Luis suelte el cuchillo y Luis espera a que Ana suelte el tenedor. Nadie cena nunca. Lo puedes ver en el [Ejemplo 8](#ejemplo-8-interbloqueo-el-tenedor-y-el-cuchillo).
+> **Ejemplo real:** dos personas quieren cenar y necesitan tenedor **y** cuchillo. Ana coge el tenedor y Luis coge el cuchillo. Ana espera a que Luis suelte el cuchillo y Luis espera a que Ana suelte el tenedor. Nadie cena nunca. Lo puedes ver en el [Ejemplo 8](Ejemplos.md#ejemplo-8-interbloqueo-el-tenedor-y-el-cuchillo).
 
 > **Relación con la Unidad 1:** en el ejercicio 6 de la Hoja 1.2, si el padre no hace `flush()`, el padre espera la respuesta del hijo y el hijo espera los datos del padre. Es un interbloqueo entre procesos.
 
@@ -584,24 +509,9 @@ El **bloqueo activo** (*livelock*) es parecido al interbloqueo, pero los hilos *
 **Ejercicios**
 
 - Hoja 2.2, ejercicio 1 (Contador de visitas de una web): sin sincronizar se pierden visitas.
-- Hoja 2.2, ejercicio 4 (Retirada de efectivo): condición de carrera del tipo "comprobar y actuar", como en el [Ejemplo 5](#ejemplo-5-condición-de-carrera-la-última-entrada).
+- Hoja 2.2, ejercicio 4 (Retirada de efectivo): condición de carrera del tipo "comprobar y actuar", como en el [Ejemplo 5](Ejemplos.md#ejemplo-5-condición-de-carrera-la-última-entrada).
 
-#### 📝 Actividades
-
-> **Actividad 9. Identifica el problema**.  
-> 
-> Indica qué problema de concurrencia describe cada situación:
-> - Dos cajeros automáticos retiran 100 € a la vez de una cuenta con 150 €, y los dos lo permiten.
-> - En una rotonda colapsada, cada coche espera a que se mueva el de delante, que a su vez espera al siguiente, hasta cerrar el círculo.
-> - En una impresora compartida, los trabajos cortos siempre pasan delante y un documento largo nunca llega a imprimirse.
-> - Dos robots de un almacén se encuentran de frente y los dos giran a la vez hacia el mismo lado una y otra vez.
-> - Un hilo marca `terminado = true`, pero otro hilo sigue viendo `false` y no se entera.
-
-> **Actividad 10. Reproduce la tabla**.  
-> 
-> Partiendo de `cuenta = 10`, construye una tabla como la del apartado 8.1 en la que el resultado final sea **11** en lugar de 9.
-
-[Volver a Inicio](../README.md)
+> **Para practicar en clase:** [Actividad 9](Actividades.md#actividad-9-identifica-el-problema) y [Actividad 10](Actividades.md#actividad-10-reproduce-la-tabla).
 
 ---
 
@@ -653,7 +563,7 @@ AtomicInteger cuenta = new AtomicInteger(0);
 cuenta.incrementAndGet();   // equivale a cuenta++, pero de forma atómica
 ```
 
-> **Cuidado con `volatile`:** declarar una variable como `volatile` garantiza la **visibilidad**: cuando un hilo la modifica, los demás ven el valor actualizado. Por tanto, evita la **inconsistencia de memoria**. Pero **no hace atómico** `cuenta++`: una variable `volatile` sigue sufriendo condiciones de carrera. Lo puedes comprobar en el [Ejemplo 6](#ejemplo-6-condición-de-carrera-con-un-contador-y-sus-soluciones).
+> **Cuidado con `volatile`:** declarar una variable como `volatile` garantiza la **visibilidad**: cuando un hilo la modifica, los demás ven el valor actualizado. Por tanto, evita la **inconsistencia de memoria**. Pero **no hace atómico** `cuenta++`: una variable `volatile` sigue sufriendo condiciones de carrera. Lo puedes comprobar en el [Ejemplo 6](Ejemplos.md#ejemplo-6-condición-de-carrera-con-un-contador-y-sus-soluciones).
 
 ### 9.3. SECCIÓN CRÍTICA
 
@@ -694,36 +604,7 @@ Para implementar una sección crítica se necesita un **mecanismo de sincronizac
 
 - Hoja 2.2, ejercicio 6 (Máximo de un array): diez hilos buscan el máximo, cada uno en su tramo del array. No necesita sincronización porque cada hilo lee y escribe solo sus propios datos, es decir, se cumplen las condiciones de Bernstein.
 
-#### 📝 Actividades
-
-> **Actividad 11. Condiciones de Bernstein**.  
-> 
-> Indica qué parejas de instrucciones pueden ejecutarse en paralelo según las condiciones de Bernstein. Para las que no, indica qué condición incumplen:
-> ```java
-> S1: precio = base * 1.21;
-> S2: descuento = base * 0.10;
-> S3: base = 50;
-> S4: total = precio - descuento;
-> ```
-> Parejas: S1-S2, S1-S3, S1-S4, S2-S4.
-
-> **Actividad 12. Encuentra la sección crítica**.  
-> 
-> Una aplicación de reservas de un restaurante permite que varios usuarios reserven mesa a la vez. Cada petición se atiende en un hilo que ejecuta este método. Señala qué líneas forman la sección crítica y explica qué podría pasar si dos hilos las ejecutan a la vez:
-> ```java
-> void reservar(String cliente) {
->     System.out.println("Atendiendo a " + cliente);
->     if (mesasLibres > 0) {
->         mesasLibres--;
->         System.out.println("Mesa reservada para " + cliente);
->     } else {
->         System.out.println("No quedan mesas");
->     }
->     enviarEmailConfirmacion(cliente);
-> }
-> ```
-
-[Volver a Inicio](../README.md)
+> **Para practicar en clase:** [Actividad 11](Actividades.md#actividad-11-condiciones-de-bernstein) y [Actividad 12](Actividades.md#actividad-12-encuentra-la-sección-crítica).
 
 ---
 
@@ -803,7 +684,7 @@ plazas.release();   // salir
 
 **Ejercicios**
 
-- Hoja 2.4, ejercicio 3 (Garaje): uso 3. Es el mismo planteamiento que el [Ejemplo 7](#ejemplo-7-semáforo-el-parking).
+- Hoja 2.4, ejercicio 3 (Garaje): uso 3. Es el mismo planteamiento que el [Ejemplo 7](Ejemplos.md#ejemplo-7-semáforo-el-parking).
 - Hoja 2.4, ejercicio 5 (Documento compartido de clase): uso 3, con el esquema de `12.LectoresEscritores`.
 - Hoja 2.4, ejercicio 6 (Llegada del profesor): uso 1. Los alumnos hacen `acquire()` sobre un semáforo a 0 y el profesor, al llegar, libera un permiso por alumno.
 - Hoja 2.4, ejercicio 7 (Orden de ejecución de siete tareas): uso 1 con varios semáforos encadenados.
@@ -909,7 +790,7 @@ Es una **sincronización de grano fino**: si un método tiene 50 líneas y solo 
 
 **Ejercicios**
 
-- Hoja 2.2, ejercicios 1 y 2 (Contador de visitas de una web y Contador de plazas ocupadas): métodos sincronizados sobre un contador compartido. Son variantes del [Ejemplo 6](#ejemplo-6-condición-de-carrera-con-un-contador-y-sus-soluciones).
+- Hoja 2.2, ejercicios 1 y 2 (Contador de visitas de una web y Contador de plazas ocupadas): métodos sincronizados sobre un contador compartido. Son variantes del [Ejemplo 6](Ejemplos.md#ejemplo-6-condición-de-carrera-con-un-contador-y-sus-soluciones).
 - Hoja 2.2, ejercicio 3 (Cuenta bancaria compartida): ingresar y consultar deben formar una única sección crítica, por lo que se necesita un bloque sincronizado.
 - Hoja 2.2, ejercicio 4 (Retirada de efectivo): comprobar el saldo y retirar deben estar en la misma sección crítica.
 - Hoja 2.2, ejercicio 5 (Escritura compartida en un fichero): la sección crítica es la frase completa, no cada palabra.
@@ -948,7 +829,7 @@ Tres reglas importantes:
 2. `wait()`, `notify()` y `notifyAll()` **solo pueden llamarse dentro de código `synchronized`** sobre ese objeto. Si no, se lanza `IllegalMonitorStateException`.
 3. `wait()` puede lanzar `InterruptedException`, así que hay que capturarla o declararla.
 
-> **Ejemplo real: una panadería.** Un cliente llega y el mostrador está vacío. En vez de quedarse plantado en la puerta impidiendo pasar al panadero, se aparta y espera (`wait()`). El panadero saca pan, lo coloca y avisa (`notifyAll()`). El cliente vuelve a mirar si hay pan (por si otro cliente se lo ha llevado) y compra. Es el problema clásico **productor-consumidor**, que puedes ver en el [Ejemplo 9](#ejemplo-9-productor-consumidor-la-panadería).
+> **Ejemplo real: una panadería.** Un cliente llega y el mostrador está vacío. En vez de quedarse plantado en la puerta impidiendo pasar al panadero, se aparta y espera (`wait()`). El panadero saca pan, lo coloca y avisa (`notifyAll()`). El cliente vuelve a mirar si hay pan (por si otro cliente se lo ha llevado) y compra. Es el problema clásico **productor-consumidor**, que puedes ver en el [Ejemplo 9](Ejemplos.md#ejemplo-9-productor-consumidor-la-panadería).
 
 #### Diferencia entre `sleep()` y `wait()`
 
@@ -969,29 +850,11 @@ Tres reglas importantes:
 
 - Hoja 2.3, ejercicio 1 (Buzón de correo): el mismo esquema que `8.ProductorConsumidor`, con mensajes de texto.
 - Hoja 2.3, ejercicio 2 (Control de aforo de un parque) y ejercicio 4 (Escritor y lector sobre un array): monitores que obligan a alternar dos operaciones mediante un turno.
-- Hoja 2.3, ejercicio 3 (Barra de una cocina): productor-consumidor con un búfer de varias posiciones, como el mostrador del [Ejemplo 9](#ejemplo-9-productor-consumidor-la-panadería).
+- Hoja 2.3, ejercicio 3 (Barra de una cocina): productor-consumidor con un búfer de varias posiciones, como el mostrador del [Ejemplo 9](Ejemplos.md#ejemplo-9-productor-consumidor-la-panadería).
 - Hoja 2.3, ejercicio 5 (Diario compartido): productor-consumidor en el que el recurso compartido es un fichero, con una terminación ordenada.
 - Hoja 2.5, ejercicio 2 (Problema de los fumadores): un estanquero y tres fumadores sincronizados con un monitor. Sus reglas (`synchronized` solo en el monitor y ningún `sleep()` dentro) resumen las buenas prácticas de este apartado.
 
-#### 📝 Actividades
-
-> **Actividad 13. Semáforos en la vida real**.  
-> 
-> Indica con qué valor inicializarías un semáforo para controlar cada situación, y si sería un mutex:
-> - Una sala de estudio de la biblioteca con 20 puestos.
-> - El único baño de un tren.
-> - Un centro de lavado con 4 boxes.
-> - Una impresora compartida por toda la clase.
-
-> **Actividad 14. Sigue el semáforo**.  
-> 
-> Un semáforo controla las 2 pistas de una pista de pádel y empieza con valor 2. Llegan cuatro parejas (A, B, C y D) en ese orden y luego la pareja A termina. Completa una tabla con el valor del semáforo y quién está jugando y quién esperando después de cada acción.
-
-> **Actividad 15. Arregla la reserva**.  
-> 
-> Modifica el método `reservar()` de la Actividad 12 para que sea seguro cuando lo usan varios hilos a la vez. Hazlo de dos formas: con un **método sincronizado** y con un **bloque sincronizado**. ¿Cuál es mejor en este caso? ¿Por qué?
-
-[Volver a Inicio](../README.md)
+> **Para practicar en clase:** [Actividad 13](Actividades.md#actividad-13-semáforos-en-la-vida-real), [Actividad 14](Actividades.md#actividad-14-sigue-el-semáforo) y [Actividad 15](Actividades.md#actividad-15-arregla-la-reserva).
 
 ---
 
@@ -1041,547 +904,11 @@ Programar los hilos con `Thread` o `Runnable` y proteger los datos compartidos c
 - Hoja 2.5, ejercicio 3 (Globos): aplica las tres fases de diseño. Hay dos tipos de hilo (los que hinchan y los que pinchan) y un recurso compartido, `Globos`, que actúa como monitor.
 - Hoja 2.5 completa: problemas de sincronización similares a los de la prueba de evaluación.
 
-#### 📝 Actividades
-
-> **Actividad 16. Diseña una aplicación multihilo**.  
-> 
-> Una aplicación de **videollamadas** debe capturar la cámara, capturar el micrófono, enviar los datos por la red, recibir los datos del otro usuario y mostrarlos en pantalla, y permitir escribir en el chat. Aplica las tres fases de diseño:
-> - Enumera las tareas (descomposición funcional).
-> - Decide qué hilos crearías y qué datos compartirían (partición).
-> - Indica qué datos compartidos necesitarían sincronización y por qué.
-
-[Volver a Inicio](../README.md)
+> **Para practicar en clase:** [Actividad 16](Actividades.md#actividad-16-diseña-una-aplicación-multihilo).
 
 ---
 
-## 💻 Ejemplos
-
-### Ejemplo 1: Tres formas de crear un hilo
-
-```java
-public class CrearHilos {
-
-    static class Saludo implements Runnable {
-        @Override
-        public void run() {
-            System.out.println("Hola desde " + Thread.currentThread().getName());
-        }
-    }
-
-    static class SaludoThread extends Thread {
-        @Override
-        public void run() {
-            System.out.println("Hola desde " + getName());
-        }
-    }
-
-    public static void main(String[] args) {
-        // 1. Con Runnable
-        Thread h1 = new Thread(new Saludo(), "Hilo-Runnable");
-        h1.start();
-
-        // 2. Heredando de Thread
-        SaludoThread h2 = new SaludoThread();
-        h2.setName("Hilo-Thread");
-        h2.start();
-
-        // 3. Con una lambda
-        Thread h3 = new Thread(
-                () -> System.out.println("Hola desde " + Thread.currentThread().getName()),
-                "Hilo-Lambda");
-        h3.start();
-
-        System.out.println("Hola desde " + Thread.currentThread().getName());
-    }
-}
-```
-
-Salida de una ejecución:
-
-```text
-Hola desde Hilo-Thread
-Hola desde Hilo-Runnable
-Hola desde main
-Hola desde Hilo-Lambda
-```
-
-Hay **cuatro hilos**: el principal (`main`) y los tres creados. El orden de los mensajes **cambia de una ejecución a otra**, porque lo decide el planificador.
-
-<br>
-
-### Ejemplo 2: `start()` frente a `run()`
-
-```java
-public class StartRun {
-    public static void main(String[] args) {
-        Runnable tarea = () ->
-                System.out.println("Me ejecuta: " + Thread.currentThread().getName());
-
-        Thread hilo = new Thread(tarea);
-
-        hilo.run();     // llamada a un método normal
-        hilo.start();   // creación de un hilo nuevo
-    }
-}
-```
-
-Salida:
-
-```text
-Me ejecuta: main
-Me ejecuta: Thread-0
-```
-
-- `hilo.run()` **no crea ningún hilo**: ejecuta el código de `run()` como un método normal, dentro del hilo `main`.
-- `hilo.start()` crea un hilo nuevo (`Thread-0`) y es ese hilo el que ejecuta `run()`.
-
-> **Error típico:** llamar a `run()` en lugar de `start()`. El programa compila y funciona, pero todo se ejecuta en un solo hilo.
-
-<br>
-
-### Ejemplo 3: Esperar a otros hilos con `join()`
-
-Dos hilos preparan la cena a la vez y el hilo principal espera a que terminen los dos antes de anunciar que está lista.
-
-```java
-public class PrepararCena {
-    public static void main(String[] args) throws InterruptedException {
-
-        Thread ensalada = new Thread(() -> {
-            try {
-                Thread.sleep(1000);          // tarda 1 segundo
-            } catch (InterruptedException e) {
-                return;
-            }
-            System.out.println("Ensalada lista");
-        });
-
-        Thread carne = new Thread(() -> {
-            try {
-                Thread.sleep(2000);          // tarda 2 segundos
-            } catch (InterruptedException e) {
-                return;
-            }
-            System.out.println("Carne lista");
-        });
-
-        ensalada.start();
-        carne.start();
-
-        System.out.println("¿Carne en marcha? " + carne.isAlive());
-
-        ensalada.join();   // espera a que termine la ensalada
-        carne.join();      // espera a que termine la carne
-
-        System.out.println("¿Carne en marcha? " + carne.isAlive());
-        System.out.println("¡A cenar!");
-    }
-}
-```
-
-Salida:
-
-```text
-¿Carne en marcha? true
-Ensalada lista
-Carne lista
-¿Carne en marcha? false
-¡A cenar!
-```
-
-Los dos platos se preparan **a la vez**: el programa tarda unos 2 segundos, no 3. Sin los `join()`, el mensaje "¡A cenar!" aparecería antes de que los platos estuvieran listos.
-
-<br>
-
-### Ejemplo 4: Cancelar una descarga con `interrupt()`
-
-```java
-public class Descarga {
-    public static void main(String[] args) throws InterruptedException {
-
-        Thread descarga = new Thread(() -> {
-            for (int i = 10; i <= 100; i += 10) {
-                try {
-                    Thread.sleep(500);       // simula la descarga de un trozo
-                } catch (InterruptedException e) {
-                    System.out.println("Descarga cancelada al " + (i - 10)
-                            + "%. Borrando archivo parcial.");
-                    return;                  // el hilo decide terminar
-                }
-                System.out.println("Descargado " + i + "%");
-            }
-            System.out.println("Descarga completada");
-        });
-
-        descarga.start();
-
-        Thread.sleep(1800);                  // el usuario espera un poco...
-        System.out.println("El usuario pulsa Cancelar");
-        descarga.interrupt();                // ...y cancela
-
-        descarga.join();
-        System.out.println("Fin del programa");
-    }
-}
-```
-
-Salida:
-
-```text
-Descargado 10%
-Descargado 20%
-Descargado 30%
-El usuario pulsa Cancelar
-Descarga cancelada al 30%. Borrando archivo parcial.
-Fin del programa
-```
-
-El hilo principal no "mata" la descarga: le **avisa** con `interrupt()`. El `sleep()` del hilo de descarga lanza `InterruptedException`, y es el propio hilo el que decide terminar de forma ordenada.
-
-<br>
-
-### Ejemplo 5: Condición de carrera: la última entrada
-
-Queda una entrada y dos personas intentan comprarla a la vez. El `sleep()` simula el tiempo que tarda el pago.
-
-```java
-public class Entradas {
-    static int entradasLibres = 1;
-
-    static void comprar(String cliente) {
-        if (entradasLibres > 0) {
-            try {
-                Thread.sleep(100);           // procesando el pago...
-            } catch (InterruptedException e) {
-                return;
-            }
-            entradasLibres--;
-            System.out.println(cliente + " ha comprado una entrada. Quedan: " + entradasLibres);
-        } else {
-            System.out.println(cliente + ": entradas agotadas");
-        }
-    }
-
-    public static void main(String[] args) throws InterruptedException {
-        Thread ana  = new Thread(() -> comprar("Ana"));
-        Thread luis = new Thread(() -> comprar("Luis"));
-        ana.start();
-        luis.start();
-        ana.join();
-        luis.join();
-    }
-}
-```
-
-Salida:
-
-```text
-Luis ha comprado una entrada. Quedan: -1
-Ana ha comprado una entrada. Quedan: 0
-```
-
-Los dos hilos comprueban `entradasLibres > 0` **antes** de que ninguno la decremente, así que los dos compran. Se ha vendido una entrada que no existía.
-
-**Solución:** convertir el método en sección crítica con `synchronized`:
-
-```java
-static synchronized void comprar(String cliente) {
-    // mismo código
-}
-```
-
-Salida:
-
-```text
-Ana ha comprado una entrada. Quedan: 0
-Luis: entradas agotadas
-```
-
-Ahora solo un hilo puede estar dentro de `comprar()` a la vez: el segundo espera a que el primero termine y, cuando entra, ya no quedan entradas.
-
-<br>
-
-### Ejemplo 6: Condición de carrera con un contador y sus soluciones
-
-Un hilo suma 1 cien mil veces y otro resta 1 cien mil veces. El resultado debería ser 0.
-
-#### Versión 1: sin sincronizar
-
-```java
-public class Carrera {
-    static int cuenta = 0;
-
-    public static void main(String[] args) throws InterruptedException {
-        Thread sumador  = new Thread(() -> { for (int i = 0; i < 100000; i++) cuenta++; });
-        Thread restador = new Thread(() -> { for (int i = 0; i < 100000; i++) cuenta--; });
-
-        sumador.start();
-        restador.start();
-        sumador.join();
-        restador.join();
-
-        System.out.println("Resultado: " + cuenta + " (debería ser 0)");
-    }
-}
-```
-
-Salida de dos ejecuciones:
-
-```text
-Resultado: -29386 (debería ser 0)
-Resultado: 1246 (debería ser 0)
-```
-
-Cada ejecución da un valor distinto: es la condición de carrera del apartado 8.1, repetida miles de veces.
-
-#### Versión 2: con `volatile` (no funciona)
-
-```java
-static volatile int cuenta = 0;
-```
-
-```text
-Resultado: -10819 (debería ser 0)
-```
-
-`volatile` garantiza que los hilos **vean** el valor actualizado, pero `cuenta++` sigue siendo de tres pasos y no es atómico.
-
-#### Versión 3: con métodos sincronizados
-
-```java
-static int cuenta = 0;
-
-static synchronized void sumar()  { cuenta++; }
-static synchronized void restar() { cuenta--; }
-
-// los hilos llaman a sumar() y restar() en lugar de cuenta++ y cuenta--
-Thread sumador  = new Thread(() -> { for (int i = 0; i < 100000; i++) sumar(); });
-Thread restador = new Thread(() -> { for (int i = 0; i < 100000; i++) restar(); });
-```
-
-```text
-Resultado: 0 (debería ser 0)
-```
-
-#### Versión 4: con `AtomicInteger`
-
-```java
-static AtomicInteger cuenta = new AtomicInteger(0);
-
-Thread sumador  = new Thread(() -> { for (int i = 0; i < 100000; i++) cuenta.incrementAndGet(); });
-Thread restador = new Thread(() -> { for (int i = 0; i < 100000; i++) cuenta.decrementAndGet(); });
-
-System.out.println("Resultado: " + cuenta.get() + " (debería ser 0)");
-```
-
-```text
-Resultado: 0 (debería ser 0)
-```
-
-| Versión | ¿Resultado correcto? | Motivo |
-|---|---|---|
-| Sin sincronizar | ❌ | `cuenta++` no es atómico. |
-| `volatile` | ❌ | Solo garantiza visibilidad, no atomicidad. |
-| `synchronized` | ✅ | Solo un hilo a la vez puede modificar `cuenta`. |
-| `AtomicInteger` | ✅ | El incremento es atómico. |
-
-<br>
-
-### Ejemplo 7: Semáforo: el parking
-
-Un parking tiene 3 plazas y llegan 5 coches. Cada coche está aparcado 1 segundo.
-
-```java
-import java.util.concurrent.Semaphore;
-
-public class Parking {
-    static Semaphore plazas = new Semaphore(3);
-
-    static void aparcar(String coche) {
-        try {
-            System.out.println(coche + " llega al parking");
-            plazas.acquire();                // wait: espera si no hay plazas
-            System.out.println(coche + " ENTRA");
-            Thread.sleep(1000);              // tiempo aparcado
-            System.out.println(coche + " SALE");
-            plazas.release();                // signal: libera la plaza
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    public static void main(String[] args) {
-        for (int i = 1; i <= 5; i++) {
-            String coche = "Coche " + i;
-            new Thread(() -> aparcar(coche)).start();
-        }
-    }
-}
-```
-
-Salida de una ejecución:
-
-```text
-Coche 2 llega al parking
-Coche 1 llega al parking
-Coche 3 llega al parking
-Coche 5 llega al parking
-Coche 4 llega al parking
-Coche 2 ENTRA
-Coche 3 ENTRA
-Coche 1 ENTRA
-Coche 2 SALE
-Coche 3 SALE
-Coche 4 ENTRA
-Coche 1 SALE
-Coche 5 ENTRA
-Coche 4 SALE
-Coche 5 SALE
-```
-
-Llegan los 5 coches, pero solo entran 3. Los otros dos esperan en `acquire()` y no entran hasta que algún coche sale y hace `release()`. Nunca hay más de 3 coches dentro a la vez.
-
-<br>
-
-### Ejemplo 8: Interbloqueo: el tenedor y el cuchillo
-
-```java
-public class Interbloqueo {
-    static final Object tenedor  = new Object();
-    static final Object cuchillo = new Object();
-
-    public static void main(String[] args) {
-
-        Thread ana = new Thread(() -> {
-            synchronized (tenedor) {
-                System.out.println("Ana coge el tenedor");
-                try { Thread.sleep(100); } catch (InterruptedException e) { return; }
-                System.out.println("Ana espera el cuchillo...");
-                synchronized (cuchillo) {
-                    System.out.println("Ana come");
-                }
-            }
-        });
-
-        Thread luis = new Thread(() -> {
-            synchronized (cuchillo) {
-                System.out.println("Luis coge el cuchillo");
-                try { Thread.sleep(100); } catch (InterruptedException e) { return; }
-                System.out.println("Luis espera el tenedor...");
-                synchronized (tenedor) {
-                    System.out.println("Luis come");
-                }
-            }
-        });
-
-        ana.start();
-        luis.start();
-    }
-}
-```
-
-Salida:
-
-```text
-Ana coge el tenedor
-Luis coge el cuchillo
-Ana espera el cuchillo...
-Luis espera el tenedor...
-```
-
-El programa **se queda colgado para siempre**, sin ningún mensaje de error. Hay que detenerlo a mano (en Eclipse, con el botón rojo *Terminate*).
-
-- Ana tiene el tenedor y espera el cuchillo.
-- Luis tiene el cuchillo y espera el tenedor.
-- Ninguno suelta lo que tiene hasta comer, así que ninguno come.
-
-**Solución:** que todos los hilos cojan los recursos **en el mismo orden**. Si Luis también cogiera primero el tenedor y después el cuchillo, el que no consiguiera el tenedor esperaría sin tener nada, y el otro podría comer.
-
-<br>
-
-### Ejemplo 9: Productor-consumidor: la panadería
-
-Un panadero (productor) pone panes en un mostrador con capacidad para 3. Dos clientes (consumidores) compran.
-
-- Si el mostrador está **lleno**, el panadero espera.
-- Si el mostrador está **vacío**, los clientes esperan.
-
-```java
-public class Panaderia {
-
-    static class Mostrador {
-        private int panes = 0;
-        private final int capacidad = 3;
-
-        public synchronized void poner(int n) throws InterruptedException {
-            while (panes == capacidad) {     // mostrador lleno
-                wait();                      // el panadero espera
-            }
-            panes++;
-            System.out.println("Panadero pone el pan " + n + ". En el mostrador: " + panes);
-            notifyAll();                     // avisa a los clientes
-        }
-
-        public synchronized void comprar(String cliente) throws InterruptedException {
-            while (panes == 0) {             // mostrador vacío
-                System.out.println(cliente + " espera: no hay pan");
-                wait();                      // el cliente espera
-            }
-            panes--;
-            System.out.println(cliente + " compra un pan. Quedan: " + panes);
-            notifyAll();                     // avisa al panadero
-        }
-    }
-
-    public static void main(String[] args) {
-        Mostrador mostrador = new Mostrador();
-
-        Thread panadero = new Thread(() -> {
-            try {
-                for (int i = 1; i <= 6; i++) {
-                    Thread.sleep(500);       // tarda en hacer cada pan
-                    mostrador.poner(i);
-                }
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-        });
-
-        Runnable cliente = () -> {
-            try {
-                for (int i = 0; i < 3; i++) {
-                    mostrador.comprar(Thread.currentThread().getName());
-                    Thread.sleep(300);
-                }
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-        };
-
-        panadero.start();
-        new Thread(cliente, "Ana").start();
-        new Thread(cliente, "Luis").start();
-    }
-}
-```
-
-Inicio de una ejecución:
-
-```text
-Ana espera: no hay pan
-Luis espera: no hay pan
-Panadero pone el pan 1. En el mostrador: 1
-Ana compra un pan. Quedan: 0
-Luis espera: no hay pan
-Ana espera: no hay pan
-Panadero pone el pan 2. En el mostrador: 1
-Luis compra un pan. Quedan: 0
-...
-```
-
-Fíjate en que **Luis espera dos veces seguidas**: cuando el panadero pone el pan 1, se despiertan Ana y Luis, pero Ana se lo lleva primero. Luis vuelve a comprobar la condición del `while`, ve que no hay pan y vuelve a esperar. Si se hubiera usado `if` en lugar de `while`, Luis habría intentado comprar un pan que ya no existía.
-
-### Resumen
+## RESUMEN
 
 - Un hilo se crea con `Runnable` (recomendado) o heredando de `Thread`, y se arranca con `start()`.
 - `run()` contiene el código del hilo; llamarlo directamente no crea ningún hilo.
@@ -1592,8 +919,6 @@ Fíjate en que **Luis espera dos veces seguidas**: cuando el panadero pone el pa
 - `volatile` garantiza visibilidad, pero no atomicidad; `AtomicInteger` ofrece operaciones atómicas.
 - `Semaphore` limita el número de hilos que usan un recurso a la vez.
 - `wait()` y `notifyAll()` permiten que un hilo espere una condición sin bloquear a los demás.
-
-[Volver a Inicio](../README.md)
 
 ---
 

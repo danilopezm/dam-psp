@@ -35,6 +35,20 @@
         </header>
     </div>
 
+    <!-- NAVEGACIÓN DE LA UNIDAD -->
+    {% if page.unidad %}
+    {% assign base = '/Tema' | append: page.unidad | append: '/' %}
+    <nav class="unidad-nav outer">
+      <div class="inner">
+        <a href="{{ '/' | relative_url }}">Inicio</a>
+        <span class="sep">|</span>
+        <a href="{{ base | append: 'Apuntes.html' | relative_url }}"{% if page.seccion == 'teoria' %} class="activo"{% endif %}>Teoría</a>
+        <a href="{{ base | append: 'Actividades.html' | relative_url }}"{% if page.seccion == 'actividades' %} class="activo"{% endif %}>Actividades</a>
+        <a href="{{ base | append: 'Ejemplos.html' | relative_url }}"{% if page.seccion == 'ejemplos' %} class="activo"{% endif %}>Ejemplos</a>
+      </div>
+    </nav>
+    {% endif %}
+
     <!-- MAIN CONTENT -->
     <div id="main_content_wrap" class="outer">
       <section id="main_content" class="inner">

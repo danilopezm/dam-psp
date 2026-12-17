@@ -4,7 +4,7 @@ unidad: 1
 seccion: actividades
 ---
 
-Actividades para trabajar en clase la teoría de la unidad. Cada bloque indica el apartado de la [teoría](Apuntes.md) con el que se relaciona.
+📝 Actividades para trabajar en clase la teoría de la unidad. Se hacen después de explicar cada apartado: cada bloque indica el apartado de la [teoría](Apuntes.md) con el que se relaciona.
 
 ## Índice
 
@@ -29,11 +29,11 @@ Actividades para trabajar en clase la teoría de la unidad. Cada bloque indica e
 
 Teoría relacionada: [1. Conceptos básicos](Apuntes.md#1-conceptos-básicos)
 
-### Actividad 1. Programa vs proceso
+#### Actividad 1. Programa vs proceso
 
 Elabora una tabla comparativa entre *programa* y *proceso*. Incluye al menos tres diferencias clave (por ejemplo: ubicación, estado, elementos que lo componen, etc.).
 
-### Actividad 2. Servicios en segundo plano
+#### Actividad 2. Servicios en segundo plano
 
 Investiga qué es un demonio o servicio en segundo plano en tu sistema operativo (Windows, Linux o macOS). Elige un ejemplo concreto, describe brevemente qué función realiza y explica por qué es importante que esté siempre en ejecución.
 
@@ -43,11 +43,11 @@ Investiga qué es un demonio o servicio en segundo plano en tu sistema operativo
 
 Teoría relacionada: [2. Formas de ejecución](Apuntes.md#2-formas-de-ejecución)
 
-### Actividad 3. Concurrencia en la vida cotidiana
+#### Actividad 3. Concurrencia en la vida cotidiana
 
 Describe dos situaciones de tu día a día en las que realices varias tareas alternándolas (no realmente a la vez). Explica cómo se relacionan con el concepto de *programación concurrente*.
 
-### Actividad 4. Paralelismo y núcleos
+#### Actividad 4. Paralelismo y núcleos
 
 Investiga cuántos núcleos tiene tu procesador. Busca un ejemplo de tarea informática que se beneficie claramente del paralelismo (varios núcleos trabajando a la vez) y explica por qué esa tarea mejora su rendimiento al ejecutarse en paralelo.
 
@@ -57,11 +57,11 @@ Investiga cuántos núcleos tiene tu procesador. Busca un ejemplo de tarea infor
 
 Teoría relacionada: [3. Kernel y llamadas al sistema](Apuntes.md#3-kernel-y-llamadas-al-sistema)
 
-### Actividad 5. El kernel y sus funciones
+#### Actividad 5. El kernel y sus funciones
 
 Explica con tus propias palabras qué es el kernel de un sistema operativo y describe sus funciones principales (gestión de recursos, control de procesos, llamadas al sistema y acceso al hardware).
 
-### Actividad 6. Llamadas al sistema
+#### Actividad 6. Llamadas al sistema
 
 Investiga el nombre de al menos dos llamadas al sistema relacionadas con procesos (por ejemplo, en Linux o en documentación general). Para cada una, indica su nombre y describe brevemente qué acción realiza (crear proceso, terminar proceso, etc.).
 
@@ -71,7 +71,7 @@ Investiga el nombre de al menos dos llamadas al sistema relacionadas con proceso
 
 Teoría relacionada: [4. Estados de un proceso](Apuntes.md#4-estados-de-un-proceso)
 
-### Actividad 7. Identificación de estados
+#### Actividad 7. Identificación de estados
 
 Lee los siguientes casos e indica en qué estado se encontraría el proceso en cada situación:
 - Un programa que está esperando a que el usuario pulse una tecla.
@@ -85,7 +85,7 @@ Lee los siguientes casos e indica en qué estado se encontraría el proceso en c
 
 Teoría relacionada: [5. Colas de procesos](Apuntes.md#5-colas-de-procesos)
 
-### Actividad 8. Diseñar una política de cola
+#### Actividad 8. Diseñar una política de cola
 
 Imagina que eres el sistema operativo y tienes tres procesos: uno de alarma (muy prioritario), uno de usuario (prioridad media) y una copia de seguridad (prioridad baja). Describe cómo organizarías las colas y en qué orden atenderías cada proceso, justificando tu decisión.
 
@@ -95,7 +95,7 @@ Imagina que eres el sistema operativo y tienes tres procesos: uno de alarma (muy
 
 Teoría relacionada: [6. Planificación](Apuntes.md#6-planificación)
 
-### Actividad 9. Verdadero o falso
+#### Actividad 9. Verdadero o falso
 
 Indica si las siguientes afirmaciones son verdaderas (V) o falsas (F).
 Cuando sea falsa, corrígela brevemente en una línea.
@@ -113,7 +113,7 @@ F) En la planificación por tiempo compartido, cada proceso usa la CPU durante u
 
 Teoría relacionada: [7. Cambio de contexto](Apuntes.md#7-cambio-de-contexto)
 
-### Actividad 10. Representación del cambio de contexto
+#### Actividad 10. Representación del cambio de contexto
 
 Dibuja un diagrama que represente el proceso de cambio de contexto.
 
@@ -123,7 +123,7 @@ Dibuja un diagrama que represente el proceso de cambio de contexto.
 
 Teoría relacionada: [9. Procesos en Java](Apuntes.md#9-procesos-en-java)
 
-### Actividad 11. Predicción de comportamiento y modificación de código
+#### Actividad 11. Predicción de comportamiento y modificación de código
 
 Partiendo del ejemplo anterior
 
@@ -137,14 +137,14 @@ Responde:
 
 Teoría relacionada: [10. Entrada, salida y streams](Apuntes.md#10-entrada-salida-y-streams)
 
-### Actividad 12. Identificación de canales
+#### Actividad 12. Identificación de canales
 
 Para cada uno de los siguientes programas, indica qué usaría como `stdin`, `stdout` y `stderr`:
 - Una calculadora por consola que pide dos números y muestra el resultado.
 - Un compilador que muestra errores de sintaxis.
 - Un programa que lee un fichero y escribe el resultado en otro.
 
-### Actividad 13. Redirección de salida
+#### Actividad 13. Redirección de salida
 
 Investiga qué significan las siguientes órdenes en un sistema tipo Unix/Linux:
 ```bash
@@ -159,7 +159,7 @@ Describe brevemente qué ocurre con `stdout` y `stderr` en cada caso y explica p
 
 Teoría relacionada: [12. Programación multiproceso](Apuntes.md#12-programación-multiproceso)
 
-### Actividad 14. Cuándo usar varios procesos
+#### Actividad 14. Cuándo usar varios procesos
 
 Completa las siguientes frases con tus propias palabras:
 - Usar varios procesos tiene sentido cuando…

@@ -4,7 +4,7 @@ unidad: 1
 seccion: ejemplos
 ---
 
-Ejemplos completos y probados para ejecutar y analizar en clase. Cada ejemplo amplía uno o varios apartados de la [teoría](Apuntes.md).
+Ejemplos completos y probados que explican paso a paso la [teoría](Apuntes.md) y sirven de ayuda para resolver las 💻 hojas de ejercicios, disponibles en Classroom. En cada ejemplo se indica el apartado de teoría que amplía y la hoja con la que ayuda.
 
 ## Índice
 
@@ -21,7 +21,9 @@ Ejemplos completos y probados para ejecutar y analizar en clase. Cada ejemplo am
 
 ## Ejemplo 1: Lanzar Paint y esperar a que termine
 
-Teoría relacionada: [9.1. ProcessBuilder](Apuntes.md#91-ProcessBuilder) y [9.3. Esperar al proceso hijo](Apuntes.md#93-esperar-al-proceso-hijo)
+Teoría relacionada: [9.1. ProcessBuilder](Apuntes.md#91-processbuilder) y [9.3. Esperar al proceso hijo](Apuntes.md#93-esperar-al-proceso-hijo)
+
+💻 Te ayuda con: Hoja 1.1
 
 Todas las versiones realizan la misma tarea: ejecutar Paint, esperar a que el usuario lo cierre y mostrar el código con el que ha terminado.
 
@@ -166,7 +168,9 @@ En este ejemplo, `waitFor()` espera a que Paint se cierre y devuelve su código 
 
 ## Ejemplo 2: Mismo programa, pero crear un `ProcessBuilder` vacío y usar `command()`
 
-Teoría relacionada: [9.1. ProcessBuilder](Apuntes.md#91-ProcessBuilder)
+Teoría relacionada: [9.1. ProcessBuilder](Apuntes.md#91-processbuilder)
+
+💻 Te ayuda con: Hoja 1.1
 
 ```java
 public static void main(String[] args) {
@@ -200,6 +204,8 @@ public static void main(String[] args) {
 ## Ejemplo 3: Esperar, destruir el proceso y obtener su estado
 
 Teoría relacionada: [8.3. Terminación forzada](Apuntes.md#83-terminación-forzada)
+
+💻 Te ayuda con: Hoja 1.1
 
 ```java
 public static void main(String[] args) {
@@ -245,6 +251,8 @@ Los **2 segundos** son la espera antes de solicitar el cierre, no el tiempo máx
 ## Ejemplo 4: Leer texto con BufferedReader y aplicarlo a un proceso hijo
 
 Teoría relacionada: [10. Entrada, salida y streams](Apuntes.md#10-entrada-salida-y-streams)
+
+💻 Te ayuda con: Hoja 1.2
 
 ### 1. Leer una línea del teclado
 
@@ -336,6 +344,8 @@ Después, `waitFor()` espera a que el proceso termine, si todavía no lo ha hech
 
 Teoría relacionada: [10.1. Redirecciones](Apuntes.md#101-redirecciones)
 
+💻 Te ayuda con: Hojas 1.2 y 1.4
+
 ```java
 import java.io.File;
 import java.io.IOException;
@@ -367,6 +377,8 @@ public class RedirigirSalida {
 ## Ejemplo 6: Enviar datos a un proceso hijo
 
 Teoría relacionada: [10.2. Escribir en la entrada del proceso hijo](Apuntes.md#102-escribir-en-la-entrada-del-proceso-hijo)
+
+💻 Te ayuda con: Hoja 1.2
 
 En este ejemplo hay dos programas. El hijo, `ContarPalabras`, lee frases por su entrada estándar y escribe cuántas palabras tiene cada una. El padre, `EnviarFrases`, le envía dos frases y muestra sus respuestas.
 
@@ -456,6 +468,8 @@ Por cada frase, el padre la escribe, hace `flush()` para que llegue al hijo y le
 
 Teoría relacionada: [9.3. Esperar al proceso hijo](Apuntes.md#93-esperar-al-proceso-hijo)
 
+💻 Te ayuda con: Hoja 1.4
+
 El hijo, `ValidarEdad`, recibe una edad como argumento y no escribe nada: comunica el resultado únicamente con su código de retorno. El padre, `ComprobarEdad`, interpreta ese código.
 
 ### Proceso hijo
@@ -529,6 +543,8 @@ Con la edad `"30"` se muestra *Acceso permitido*; con `"abc"`, *La edad no es un
 ## Ejemplo 8: Directorio de trabajo y variables de entorno
 
 Teoría relacionada: [9.4. Configurar el entorno del proceso hijo](Apuntes.md#94-configurar-el-entorno-del-proceso-hijo)
+
+💻 Te ayuda con: Hoja 1.3
 
 ```java
 import java.io.File;

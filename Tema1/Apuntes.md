@@ -21,16 +21,16 @@ seccion: teoria
 13. [MAPA CONCEPTUAL](#13-mapa-conceptual)
 14. [IDEAS CLAVE](#14-ideas-clave)
 
-### Recorrido de la unidad
+### Relación entre teoría, ejemplos y hojas de ejercicios
 
-Los apartados 1 a 7 presentan los conceptos generales sobre procesos y sistemas operativos. A partir del apartado 8, cada bloque de teoría se practica con una hoja de ejercicios. Al final de cada uno de esos apartados, el bloque **Material de clase** indica qué ejercicios le corresponden.
+Al final de cada apartado se indican las **📝 actividades de clase**, los **ejemplos** que lo amplían y los ejercicios de la **💻 hoja de ejercicios** que le corresponden. Las hojas de ejercicios están disponibles en Classroom.
 
-| Paso | Teoría | [Ejemplos](Ejemplos.md) | Ejercicios |
-|---|---|---|---|
-| 1 | [Gestión de procesos](#8-gestión-de-procesos) y [procesos en Java](#9-procesos-en-java) | Ejemplos [1](Ejemplos.md#ejemplo-1-lanzar-paint-y-esperar-a-que-termine), [2](Ejemplos.md#ejemplo-2-mismo-programa-pero-crear-un-processbuilder-vacío-y-usar-command) y [3](Ejemplos.md#ejemplo-3-esperar-destruir-el-proceso-y-obtener-su-estado) | Hoja 1.1 |
-| 2 | [Entrada, salida y streams](#10-entrada-salida-y-streams) | Ejemplos [4](Ejemplos.md#ejemplo-4-leer-texto-con-bufferedreader-y-aplicarlo-a-un-proceso-hijo), [5](Ejemplos.md#ejemplo-5-redirigir-la-salida-del-proceso-hijo-a-un-fichero) y [6](Ejemplos.md#ejemplo-6-enviar-datos-a-un-proceso-hijo) | Hoja 1.2 |
-| 3 | [Entorno del proceso hijo](#94-configurar-el-entorno-del-proceso-hijo) y [tuberías](#113-tuberías-entre-programas) | Ejemplo [8](Ejemplos.md#ejemplo-8-directorio-de-trabajo-y-variables-de-entorno) | Hoja 1.3 |
-| 4 | [Código de retorno](#93-esperar-al-proceso-hijo) y [redirecciones](#101-redirecciones) | Ejemplos [5](Ejemplos.md#ejemplo-5-redirigir-la-salida-del-proceso-hijo-a-un-fichero) y [7](Ejemplos.md#ejemplo-7-comunicar-el-resultado-con-el-código-de-retorno) | Hoja 1.4 |
+| Teoría | Ejemplos | Hojas de ejercicios |
+|---|---|---|
+| [8. Gestión de procesos](#8-gestión-de-procesos) | [Ejemplo 3](Ejemplos.md#ejemplo-3-esperar-destruir-el-proceso-y-obtener-su-estado) | Hoja 1.1 |
+| [9. Procesos en Java](#9-procesos-en-java) | [Ejemplo 1](Ejemplos.md#ejemplo-1-lanzar-paint-y-esperar-a-que-termine), [Ejemplo 2](Ejemplos.md#ejemplo-2-mismo-programa-pero-crear-un-processbuilder-vacío-y-usar-command), [Ejemplo 7](Ejemplos.md#ejemplo-7-comunicar-el-resultado-con-el-código-de-retorno), [Ejemplo 8](Ejemplos.md#ejemplo-8-directorio-de-trabajo-y-variables-de-entorno) | Hojas 1.1, 1.3 y 1.4 |
+| [10. Entrada, salida y streams](#10-entrada-salida-y-streams) | [Ejemplo 4](Ejemplos.md#ejemplo-4-leer-texto-con-bufferedreader-y-aplicarlo-a-un-proceso-hijo), [Ejemplo 5](Ejemplos.md#ejemplo-5-redirigir-la-salida-del-proceso-hijo-a-un-fichero), [Ejemplo 6](Ejemplos.md#ejemplo-6-enviar-datos-a-un-proceso-hijo) | Hojas 1.2 y 1.4 |
+| [11. Comunicación y sincronización](#11-comunicación-y-sincronización) | — | Hoja 1.3 |
 
 ## 1. CONCEPTOS BÁSICOS
 
@@ -74,7 +74,10 @@ Sus funciones principales son:
 - Ejecutar programas de usuario.
 - Administrar procesos, memoria, dispositivos y comunicaciones.
 
-> **Para practicar en clase:** [Actividad 1](Actividades.md#actividad-1-programa-vs-proceso) y [Actividad 2](Actividades.md#actividad-2-servicios-en-segundo-plano).
+#### 📝 Actividades de clase
+
+- [Actividad 1. Programa vs proceso](Actividades.md#actividad-1-programa-vs-proceso)
+- [Actividad 2. Servicios en segundo plano](Actividades.md#actividad-2-servicios-en-segundo-plano)
 
 ---
 
@@ -118,7 +121,10 @@ La **programación distribuida** utiliza varios ordenadores conectados mediante 
 - Permite aprovechar un gran número de recursos de forma paralela.
 - La comunicación entre procesos es más costosa y compleja porque se realiza a través de la red.
 
-> **Para practicar en clase:** [Actividad 3](Actividades.md#actividad-3-concurrencia-en-la-vida-cotidiana) y [Actividad 4](Actividades.md#actividad-4-paralelismo-y-núcleos).
+#### 📝 Actividades de clase
+
+- [Actividad 3. Concurrencia en la vida cotidiana](Actividades.md#actividad-3-concurrencia-en-la-vida-cotidiana)
+- [Actividad 4. Paralelismo y núcleos](Actividades.md#actividad-4-paralelismo-y-núcleos)
 
 ---
 
@@ -162,7 +168,10 @@ El procesador dispone de dos modos de funcionamiento:
 | **Modo kernel** | También llamado modo supervisor o privilegiado. Permite operaciones protegidas del sistema operativo. |
 | **Modo usuario** | Se utiliza para ejecutar programas de usuario con restricciones de seguridad. |
 
-> **Para practicar en clase:** [Actividad 5](Actividades.md#actividad-5-el-kernel-y-sus-funciones) y [Actividad 6](Actividades.md#actividad-6-llamadas-al-sistema).
+#### 📝 Actividades de clase
+
+- [Actividad 5. El kernel y sus funciones](Actividades.md#actividad-5-el-kernel-y-sus-funciones)
+- [Actividad 6. Llamadas al sistema](Actividades.md#actividad-6-llamadas-al-sistema)
 
 ---
 
@@ -205,7 +214,9 @@ Un proceso puede cambiar de estado durante su ejecución.
                     └───────┘
 ```
 
-> **Para practicar en clase:** [Actividad 7](Actividades.md#actividad-7-identificación-de-estados).
+#### 📝 Actividades de clase
+
+- [Actividad 7. Identificación de estados](Actividades.md#actividad-7-identificación-de-estados)
 
 ---
 
@@ -219,7 +230,9 @@ El sistema operativo organiza los procesos en distintas colas:
 | **Cola de preparados** | Procesos listos que esperan para utilizar la CPU. |
 | **Cola de dispositivo** | Procesos que esperan una operación de entrada/salida en un dispositivo concreto. |
 
-> **Para practicar en clase:** [Actividad 8](Actividades.md#actividad-8-diseñar-una-política-de-cola).
+#### 📝 Actividades de clase
+
+- [Actividad 8. Diseñar una política de cola](Actividades.md#actividad-8-diseñar-una-política-de-cola)
 
 ---
 
@@ -251,7 +264,9 @@ El planificador de largo plazo:
 | **Apropiativa** | El sistema operativo puede retirar la CPU a un proceso si aparece otro de mayor prioridad. |
 | **Tiempo compartido** | Cada proceso usa la CPU durante un intervalo llamado *cuanto* y después se selecciona otro. |
 
-> **Para practicar en clase:** [Actividad 9](Actividades.md#actividad-9-verdadero-o-falso).
+#### 📝 Actividades de clase
+
+- [Actividad 9. Verdadero o falso](Actividades.md#actividad-9-verdadero-o-falso)
 
 ---
 
@@ -274,7 +289,9 @@ El contexto incluye principalmente:
 
 > El cambio de contexto consume tiempo. Durante ese periodo, el procesador no realiza trabajo útil para los procesos de usuario.
 
-> **Para practicar en clase:** [Actividad 10](Actividades.md#actividad-10-representación-del-cambio-de-contexto).
+#### 📝 Actividades de clase
+
+- [Actividad 10. Representación del cambio de contexto](Actividades.md#actividad-10-representación-del-cambio-de-contexto)
 
 ---
 
@@ -314,9 +331,13 @@ Este método solicita la terminación del subproceso representado por el objeto 
 
 `destroy()` no espera a que el proceso termine. Si justo después se llama a `exitValue()`, es probable que el proceso todavía no haya finalizado y se produzca una `IllegalThreadStateException`. Si `destroy()` no consigue terminarlo, existe `destroyForcibly()`, que lo finaliza de forma inmediata.
 
-#### Material de clase
+#### Ejemplos
 
-**Ejercicios**
+- [Ejemplo 3: Esperar, destruir el proceso y obtener su estado](Ejemplos.md#ejemplo-3-esperar-destruir-el-proceso-y-obtener-su-estado)
+
+#### 💻 Hoja de ejercicios
+
+Las hojas de ejercicios están disponibles en Classroom.
 
 - Hoja 1.1, ejercicio 10 (Destruir un proceso y obtener su valor de salida): qué ocurre al consultar el valor de salida justo después de `destroy()`.
 - Hoja 1.1, ejercicio 11 (Destruir un proceso al cabo de un tiempo): diferencia entre Paint y el Bloc de notas al destruir el proceso.
@@ -475,7 +496,15 @@ public class EjemploProcesos {
 5. Cuando el usuario cierra Notepad, `waitFor()` devuelve el código de salida.
 6. Java muestra, por ejemplo, `Terminó con código: 0`.
 
-> **Para practicar en clase:** [Actividad 11](Actividades.md#actividad-11-predicción-de-comportamiento-y-modificación-de-código).
+#### 📝 Actividades de clase
+
+- [Actividad 11. Predicción de comportamiento y modificación de código](Actividades.md#actividad-11-predicción-de-comportamiento-y-modificación-de-código)
+
+#### Ejemplos
+
+- [Ejemplo 1: Lanzar Paint y esperar a que termine](Ejemplos.md#ejemplo-1-lanzar-paint-y-esperar-a-que-termine)
+- [Ejemplo 2: Mismo programa, pero crear un `ProcessBuilder` vacío y usar `command()`](Ejemplos.md#ejemplo-2-mismo-programa-pero-crear-un-processbuilder-vacío-y-usar-command)
+- [Ejemplo 7: Comunicar el resultado con el código de retorno](Ejemplos.md#ejemplo-7-comunicar-el-resultado-con-el-código-de-retorno)
 
 ### 9.4. CONFIGURAR EL ENTORNO DEL PROCESO HIJO
 
@@ -513,9 +542,13 @@ La clase debe estar compilada antes de ejecutar el padre. Si el nombre del paque
 
 Un programa Java que se ejecuta como hijo no sabe que es un hijo: escribe con `System.out.println()` y lee con `System.in` como cualquier otro programa. Es el padre quien conecta esos canales con los suyos (apartado 10).
 
-#### Material de clase
+#### Ejemplos
 
-**Ejercicios**
+- [Ejemplo 8: Directorio de trabajo y variables de entorno](Ejemplos.md#ejemplo-8-directorio-de-trabajo-y-variables-de-entorno)
+
+#### 💻 Hoja de ejercicios
+
+Las hojas de ejercicios están disponibles en Classroom.
 
 - Hoja 1.1, ejercicios 1 a 4: lanzar el Bloc de notas con `ProcessBuilder`, con `command()`, con argumentos y con los argumentos recibidos por línea de comandos.
 - Hoja 1.1, ejercicios 5 y 6: diferencia entre que el padre continúe o espere con `waitFor()`.
@@ -607,11 +640,20 @@ Los streams transmiten **bytes**. `InputStreamReader` y `OutputStreamWriter` los
 
 Desde Java 18, si no se indica nada, Java utiliza UTF-8.
 
-> **Para practicar en clase:** [Actividad 12](Actividades.md#actividad-12-identificación-de-canales) y [Actividad 13](Actividades.md#actividad-13-redirección-de-salida).
+#### 📝 Actividades de clase
 
-#### Material de clase
+- [Actividad 12. Identificación de canales](Actividades.md#actividad-12-identificación-de-canales)
+- [Actividad 13. Redirección de salida](Actividades.md#actividad-13-redirección-de-salida)
 
-**Ejercicios**
+#### Ejemplos
+
+- [Ejemplo 4: Leer texto con BufferedReader y aplicarlo a un proceso hijo](Ejemplos.md#ejemplo-4-leer-texto-con-bufferedreader-y-aplicarlo-a-un-proceso-hijo)
+- [Ejemplo 5: Redirigir la salida del proceso hijo a un fichero](Ejemplos.md#ejemplo-5-redirigir-la-salida-del-proceso-hijo-a-un-fichero)
+- [Ejemplo 6: Enviar datos a un proceso hijo](Ejemplos.md#ejemplo-6-enviar-datos-a-un-proceso-hijo)
+
+#### 💻 Hoja de ejercicios
+
+Las hojas de ejercicios están disponibles en Classroom.
 
 - Hoja 1.2, ejercicio 1 (Redirigir la salida a ficheros): `redirectOutput()`, `redirectError()` y `Redirect.appendTo()`.
 - Hoja 1.2, ejercicios 2, 3 y 4: leer la salida y los errores del hijo, y procesarlos. Incluyen el problema de la codificación CP850.
@@ -697,9 +739,9 @@ Ninguno de los dos programas sabe que está conectado con el otro: cada uno lee 
 
 Para ejecutar un programa con `java -jar`, se genera antes un archivo JAR ejecutable. En Eclipse: menú *File*, opción *Export*, tipo *Java* y *Runnable JAR file*.
 
-#### Material de clase
+#### 💻 Hoja de ejercicios
 
-**Ejercicios**
+Las hojas de ejercicios están disponibles en Classroom.
 
 - Hoja 1.3, ejercicio 2 (Tuberías entre programas): dos programas independientes conectados con `|`.
 - Hoja 1.3, ejercicio 3 (Encadenar dos procesos hijo): el padre hace de tubería entre dos hijos, leyendo la salida de uno y enviándola a la entrada del otro.
@@ -745,7 +787,9 @@ Objetivos:
 
 Crear los procesos y programar los mecanismos necesarios de comunicación y sincronización.
 
-> **Para practicar en clase:** [Actividad 14](Actividades.md#actividad-14-cuándo-usar-varios-procesos).
+#### 📝 Actividades de clase
+
+- [Actividad 14. Cuándo usar varios procesos](Actividades.md#actividad-14-cuándo-usar-varios-procesos)
 
 ---
 
